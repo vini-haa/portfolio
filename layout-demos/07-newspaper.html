@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>07 — Newspaper</title>
+  <link rel="stylesheet" href="shared.css">
+  <style>
+    body { font-family: 'Georgia', 'Times New Roman', serif; }
+    .topbar { text-align: center; padding: 16px 0; border-bottom: 3px double var(--border); }
+    .topbar-name { font-size: 36px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; }
+    .topbar-sub { font-size: 13px; color: var(--text-muted); margin-top: 4px; font-style: italic; }
+    .nav-bar { display: flex; justify-content: center; gap: 24px; padding: 12px 0; border-bottom: 1px solid var(--border); font-size: 13px; color: var(--text-secondary); font-family: 'Inter', sans-serif; }
+    .nav-bar a:hover { color: var(--accent); }
+    .headline { padding: 48px 0 40px; border-bottom: 1px solid var(--border); }
+    .headline h1 { font-size: 48px; font-weight: 700; line-height: 1.15; margin-bottom: 16px; letter-spacing: -0.5px; }
+    .headline p { font-size: 18px; color: var(--text-secondary); max-width: 600px; line-height: 1.6; }
+    .headline .meta { font-size: 13px; color: var(--text-muted); margin-top: 16px; font-family: 'Inter', sans-serif; }
+    .cols-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 24px; padding: 40px 0; border-bottom: 1px solid var(--border); }
+    .col h3 { font-size: 18px; font-weight: 700; margin-bottom: 8px; }
+    .col .byline { font-size: 12px; color: var(--text-muted); font-family: 'Inter', sans-serif; margin-bottom: 8px; }
+    .col p { font-size: 14px; color: var(--text-secondary); line-height: 1.6; }
+    .col .read-more { font-size: 13px; color: var(--accent); margin-top: 8px; display: inline-block; font-family: 'Inter', sans-serif; }
+    .numbers-strip { display: flex; justify-content: space-around; padding: 32px 0; border-bottom: 1px solid var(--border); font-family: 'Inter', sans-serif; }
+    .number-item { text-align: center; }
+    .number-item .val { font-size: 36px; font-weight: 700; font-family: Georgia, serif; }
+    .number-item .lbl { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+    .bottom-section { padding: 40px 0; }
+    .bottom-section h2 { font-size: 22px; margin-bottom: 16px; border-bottom: 2px solid var(--text-primary); padding-bottom: 8px; display: inline-block; }
+    .skills-newspaper { columns: 3; column-gap: 32px; font-family: 'Inter', sans-serif; font-size: 14px; color: var(--text-secondary); line-height: 2.2; }
+    .cta-newspaper { text-align: center; padding: 48px 0; border-top: 3px double var(--border); font-family: 'Inter', sans-serif; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Top bar -->
+    <div class="topbar">
+      <div class="topbar-name">Vinicius Andrade</div>
+      <div class="topbar-sub">Analista de Dados & BI — Timon, MA</div>
+    </div>
+    <nav class="nav-bar">
+      <a href="#">Inicio</a><a href="#">Projetos</a><a href="#">Estudos</a><a href="#">Sobre</a><a href="#">Contato</a>
+      <span style="margin-left:auto;">PT / EN</span>
+    </nav>
+
+    <!-- Headline -->
+    <div class="headline">
+      <div class="badge" style="margin-bottom:16px;font-family:'Inter',sans-serif;"><span class="dot"></span> Disponivel para projetos</div>
+      <h1>Transformo dados operacionais em decisoes.</h1>
+      <p>Especialista em dashboards, pipelines Python e agentes de IA aplicados a negocios reais.</p>
+      <div class="meta">Timon, MA — UTC-3 &nbsp;·&nbsp; vhandrade.a@outlook.com &nbsp;·&nbsp; <a href="#" style="color:var(--accent);">GitHub</a> &nbsp;·&nbsp; <a href="#" style="color:var(--accent);">LinkedIn</a></div>
+    </div>
+
+    <!-- Numbers strip -->
+    <div class="numbers-strip">
+      <div class="number-item"><div class="val">73%</div><div class="lbl">reducao esforco manual</div></div>
+      <div class="number-item"><div class="val">40%</div><div class="lbl">carregamento mais rapido</div></div>
+      <div class="number-item"><div class="val">50+</div><div class="lbl">usuarios atendidos</div></div>
+      <div class="number-item"><div class="val" style="font-size:22px;color:var(--accent);">Python · SQL · Power BI</div><div class="lbl">em producao</div></div>
+    </div>
+
+    <!-- Projects as newspaper columns -->
+    <div class="cols-3">
+      <div class="col">
+        <span class="card-badge" style="font-family:'Inter',sans-serif;">Mais visto</span>
+        <h3 style="margin-top:8px;">Agente de IA Autonomo com Gemini</h3>
+        <div class="byline">2026 — Python, Gemini API</div>
+        <p>Agente CLI que recebe prompts em linguagem natural e executa tarefas sobre uma base de codigo local de forma autonoma.</p>
+        <a href="#" class="read-more">Ler mais &#8599;</a>
+      </div>
+      <div class="col">
+        <h3>Carbon.Agro Exchange</h3>
+        <div class="byline">2026 — FastAPI, PostGIS, Docker</div>
+        <p>Plataforma B2B para tokenizacao e negociacao de creditos de carbono com validacao geoespacial automatizada.</p>
+        <a href="#" class="read-more">Ler mais &#8599;</a>
+      </div>
+      <div class="col">
+        <h3>Predicao de Cliques (ML)</h3>
+        <div class="byline">2025 — Scikit-learn, XGBoost</div>
+        <p>Pipeline completo de Machine Learning. Modelo campeao com AUC de 0.998 usando Regressao Logistica otimizada.</p>
+        <a href="#" class="read-more">Ler mais &#8599;</a>
+      </div>
+    </div>
+
+    <!-- Skills -->
+    <div class="bottom-section">
+      <h2>Habilidades</h2>
+      <div class="skills-newspaper">
+        Python &middot; Pandas &middot; NumPy &middot; Scikit-learn &middot; XGBoost &middot; SHAP &middot;
+        Power BI &middot; DAX &middot; KPIs &middot;
+        SQL Server (T-SQL) &middot; PostgreSQL &middot; MySQL &middot;
+        AWS (S3, Redshift) &middot; Docker &middot; Git &middot;
+        Agentes de IA &middot; LLMs &middot; Google Gemini API
+      </div>
+    </div>
+
+    <!-- CTA -->
+    <div class="cta-newspaper">
+      <p style="font-size:22px;font-weight:700;font-family:Georgia,serif;margin-bottom:8px;">Vamos trabalhar juntos?</p>
+      <p style="color:var(--text-secondary);margin-bottom:20px;">Disponivel para freelance de dados, dashboards e IA.</p>
+      <a href="#" class="btn-primary">Entrar em contato</a>
+    </div>
+  </div>
+  <footer class="footer"><div class="container">&copy; 2026 Vinicius Andrade &nbsp;·&nbsp; <a href="index.html">&larr; Demos</a></div></footer>
+</body>
+</html>

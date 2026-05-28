@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Demo — Carrosseis com Card Expansível</title>
+  <style>
+    :root {
+      --bg: #fdfcfa;
+      --bg2: #f9f8f5;
+      --bg3: #f3f2ef;
+      --accent: #6366f1;
+      --accent-light: #818cf8;
+      --accent-glow: rgba(99,102,241,0.08);
+      --text: #1a1a1a;
+      --text2: #555;
+      --muted: #9ca3af;
+      --border: #e5e7eb;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); }
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+
+    .demo-nav {
+      position: sticky; top: 0; z-index: 50;
+      background: var(--text); color: #fff;
+      padding: 12px 0; text-align: center;
+    }
+    .demo-nav a {
+      color: #fff; text-decoration: none; font-size: 13px; font-weight: 600;
+      margin: 0 8px; padding: 6px 14px; border-radius: 4px;
+      transition: background 0.2s;
+    }
+    .demo-nav a:hover { background: var(--accent); }
+    .demo-nav h1 { font-size: 14px; font-weight: 400; color: var(--muted); margin-bottom: 8px; }
+
+    .demo-section { padding: 60px 0; border-bottom: 2px solid var(--border); }
+    .demo-label { font-size: 11px; text-transform: uppercase; letter-spacing: 2px; color: var(--accent); font-weight: 700; margin-bottom: 4px; }
+    .demo-title { font-family: Georgia, serif; font-size: 28px; font-weight: 700; margin-bottom: 8px; }
+    .demo-desc { font-size: 14px; color: var(--text2); margin-bottom: 32px; max-width: 650px; }
+    .tag { font-size: 10px; padding: 2px 8px; background: var(--bg3); border: 1px solid var(--border); border-radius: 2px; color: var(--text2); display: inline-block; }
+    .badge { font-size: 9px; text-transform: uppercase; letter-spacing: 0.8px; color: var(--accent); font-weight: 600; }
+
+    /* ═══════════════════════════════════════════ */
+    /* G — Flex Accordion (card ativo expande)    */
+    /* ═══════════════════════════════════════════ */
+    .flex-acc {
+      display: flex;
+      gap: 8px;
+      height: 380px;
+    }
+    .flex-acc-card {
+      flex: 1;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 24px;
+      cursor: pointer;
+      transition: flex 0.5s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.3s, box-shadow 0.3s;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+    .flex-acc-card .card-preview {
+      transition: opacity 0.3s;
+    }
+    .flex-acc-card .card-detail {
+      opacity: 0;
+      max-height: 0;
+      overflow: hidden;
+      transition: opacity 0.4s 0.15s, max-height 0.5s;
+    }
+    .flex-acc-card.active {
+      flex: 3.5;
+      border-color: var(--accent);
+      box-shadow: 0 4px 24px rgba(99,102,241,0.1);
+    }
+    .flex-acc-card.active .card-detail {
+      opacity: 1;
+      max-height: 300px;
+    }
+    .flex-acc-card:not(.active) .card-number {
+      writing-mode: vertical-rl;
+      text-orientation: mixed;
+      position: absolute;
+      bottom: 24px;
+      left: 24px;
+      font-family: Georgia, serif;
+      font-size: 48px;
+      font-weight: 700;
+      color: var(--bg3);
+    }
+    .flex-acc-card .card-idx {
+      font-family: Georgia, serif;
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 2px;
+      margin-bottom: 8px;
+    }
+
+    /* ═══════════════════════════════════════════ */
+    /* H — Stack Carousel (cards empilhados)      */
+    /* ═══════════════════════════════════════════ */
+    .stack-wrap {
+      position: relative;
+      height: 400px;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    .stack-card {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 32px;
+      background: var(--bg);
+      transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.6s, box-shadow 0.4s;
+      cursor: pointer;
+    }
+    .stack-card[data-pos="0"] {
+      transform: translateY(0) scale(1);
+      opacity: 1;
+      z-index: 3;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.08);
+    }
+    .stack-card[data-pos="1"] {
+      transform: translateY(16px) scale(0.96);
+      opacity: 0.7;
+      z-index: 2;
+    }
+    .stack-card[data-pos="2"] {
+      transform: translateY(32px) scale(0.92);
+      opacity: 0.4;
+      z-index: 1;
+    }
+    .stack-card .detail-area {
+      max-height: 0;
+      overflow: hidden;
+      opacity: 0;
+      transition: max-height 0.4s, opacity 0.3s;
+    }
+    .stack-card[data-pos="0"] .detail-area {
+      max-height: 200px;
+      opacity: 1;
+    }
+    .stack-controls {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 60px;
+    }
+    .stack-controls button {
+      width: 36px; height: 36px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 16px;
+      color: var(--text2);
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .stack-controls button:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .stack-dots {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      margin: 0 12px;
+    }
+    .stack-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--border);
+      transition: background 0.3s, transform 0.3s;
+    }
+    .stack-dot.active {
+      background: var(--accent);
+      transform: scale(1.3);
+    }
+
+    /* ═══════════════════════════════════════════ */
+    /* I — Cover Flow (perspectiva 3D)            */
+    /* ═══════════════════════════════════════════ */
+    .coverflow {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 0;
+      height: 380px;
+      perspective: 1200px;
+    }
+    .cf-card {
+      width: 320px;
+      min-height: 300px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 28px;
+      background: var(--bg);
+      transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.4s, width 0.5s, box-shadow 0.4s;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .cf-card.left {
+      transform: rotateY(25deg) translateX(40px) scale(0.85);
+      opacity: 0.5;
+      width: 240px;
+      z-index: 1;
+    }
+    .cf-card.center {
+      transform: rotateY(0deg) translateZ(40px) scale(1.05);
+      opacity: 1;
+      z-index: 3;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.1);
+      border-color: var(--accent);
+      width: 380px;
+    }
+    .cf-card.right {
+      transform: rotateY(-25deg) translateX(-40px) scale(0.85);
+      opacity: 0.5;
+      width: 240px;
+      z-index: 1;
+    }
+    .cf-card .cf-detail {
+      max-height: 0;
+      overflow: hidden;
+      opacity: 0;
+      transition: max-height 0.4s 0.1s, opacity 0.3s 0.2s;
+    }
+    .cf-card.center .cf-detail {
+      max-height: 200px;
+      opacity: 1;
+    }
+    .cf-card:not(.center) h3 { font-size: 16px !important; }
+
+    /* ═══════════════════════════════════════════ */
+    /* J — Filmstrip (tira de filme editorial)    */
+    /* ═══════════════════════════════════════════ */
+    .filmstrip {
+      display: flex;
+      gap: 0;
+      border: 2px solid var(--text);
+    }
+    .film-card {
+      flex: 1;
+      padding: 28px 24px;
+      border-right: 1px solid var(--border);
+      cursor: pointer;
+      transition: flex 0.5s cubic-bezier(0.4, 0, 0.2, 1), background 0.3s;
+      overflow: hidden;
+      position: relative;
+    }
+    .film-card:last-child { border-right: none; }
+    .film-card::before {
+      content: attr(data-num);
+      position: absolute;
+      top: 8px; right: 12px;
+      font-family: Georgia, serif;
+      font-size: 64px;
+      font-weight: 700;
+      color: rgba(0,0,0,0.04);
+      line-height: 1;
+    }
+    .film-card.active {
+      flex: 3;
+      background: var(--accent-glow);
+    }
+    .film-card .film-detail {
+      max-height: 0;
+      overflow: hidden;
+      opacity: 0;
+      transition: max-height 0.4s 0.1s, opacity 0.3s 0.15s;
+    }
+    .film-card.active .film-detail {
+      max-height: 250px;
+      opacity: 1;
+    }
+    .film-card:not(.active) .film-title {
+      font-size: 15px !important;
+    }
+    .film-indicator {
+      display: flex;
+      justify-content: center;
+      gap: 4px;
+      margin-top: 16px;
+    }
+    .film-indicator span {
+      width: 24px; height: 3px;
+      background: var(--border);
+      transition: background 0.3s, width 0.3s;
+    }
+    .film-indicator span.active {
+      background: var(--accent);
+      width: 40px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="demo-nav">
+    <h1>Demo — Card Expansível (o ativo mostra mais info)</h1>
+    <a href="#option-g">G · Flex Accordion</a>
+    <a href="#option-h">H · Stack</a>
+    <a href="#option-i">I · Cover Flow</a>
+    <a href="#option-j">J · Filmstrip</a>
+  </div>
+
+  <!-- ═══ OPÇÃO G — Flex Accordion ═══ -->
+  <div class="demo-section container" id="option-g">
+    <div class="demo-label">Opção G</div>
+    <div class="demo-title">Flex Accordion — Card ativo expande</div>
+    <div class="demo-desc">Todos os cards lado a lado. O ativo expande pra 3.5x mostrando descrição, resultado e stack. Os inativos ficam compactos mostrando só título. Clique pra trocar. Auto-play a cada 5s.</div>
+
+    <div class="flex-acc" id="flexAcc">
+      <div class="flex-acc-card active" onclick="setFlexActive(0)">
+        <div class="card-idx">01 / 03</div>
+        <div class="card-preview">
+          <div class="badge">Meu orgulho</div>
+          <h3 style="font-family: Georgia, serif; font-size: 22px; font-weight: 700; margin: 4px 0;">Agente de IA Autônomo com Gemini</h3>
+          <p style="font-size: 11px; color: var(--muted);">2025 · Python, Google Gemini API</p>
+        </div>
+        <div class="card-detail">
+          <p style="font-size: 14px; color: var(--text2); line-height: 1.7; margin-top: 12px;">Agente CLI que recebe um prompt em português e sai mexendo no código sozinho. Sim, ele funciona. Não, ele não vai roubar seu emprego (ainda).</p>
+          <div style="font-size: 13px; color: var(--accent); font-weight: 500; padding: 8px 12px; background: var(--accent-glow); border-left: 3px solid var(--accent); margin-top: 12px;">→ Agente funcional via linguagem natural</div>
+          <div style="margin-top: 12px; display: flex; gap: 6px; flex-wrap: wrap;">
+            <span class="tag">Python</span><span class="tag">Gemini API</span><span class="tag">Function Calling</span><span class="tag">CLI</span>
+          </div>
+        </div>
+      </div>
+      <div class="flex-acc-card" onclick="setFlexActive(1)">
+        <div class="card-idx">02 / 03</div>
+        <div class="card-preview">
+          <div class="badge">Esse foi massa de fazer</div>
+          <h3 style="font-family: Georgia, serif; font-size: 22px; font-weight: 700; margin: 4px 0;">Predição de Cliques em Anúncios</h3>
+          <p style="font-size: 11px; color: var(--muted);">2025 · Python, Scikit-learn</p>
+        </div>
+        <div class="card-detail">
+          <p style="font-size: 14px; color: var(--text2); line-height: 1.7; margin-top: 12px;">Pipeline de ML pra prever se alguém vai clicar num anúncio. Spoiler: a Regressão Logística ganhou do XGBoost.</p>
+          <div style="font-size: 13px; color: var(--accent); font-weight: 500; padding: 8px 12px; background: var(--accent-glow); border-left: 3px solid var(--accent); margin-top: 12px;">→ AUC de 0.998 — às vezes o modelo simples ganha</div>
+          <div style="margin-top: 12px; display: flex; gap: 6px; flex-wrap: wrap;">
+            <span class="tag">Python</span><span class="tag">Scikit-learn</span><span class="tag">XGBoost</span><span class="tag">SHAP</span>
+          </div>
+        </div>
+        <div class="card-number">02</div>
+      </div>
+      <div class="flex-acc-card" onclick="setFlexActive(2)">
+        <div class="card-idx">03 / 03</div>
+        <div class="card-preview">
+          <h3 style="font-family: Georgia, serif; font-size: 22px; font-weight: 700; margin: 4px 0;">O que a mídia do Piauí fala sobre IA?</h3>
+          <p style="font-size: 11px; color: var(--muted);">2025 · Python, Streamlit</p>
+        </div>
+        <div class="card-detail">
+          <p style="font-size: 14px; color: var(--text2); line-height: 1.7; margin-top: 12px;">Dashboard que coleta notícias sobre IA no Piauí em tempo real e analisa o sentimento. A mídia local é mais otimista do que eu esperava.</p>
+          <div style="font-size: 13px; color: var(--accent); font-weight: 500; padding: 8px 12px; background: var(--accent-glow); border-left: 3px solid var(--accent); margin-top: 12px;">→ Dashboard funcional com análise de sentimento</div>
+          <div style="margin-top: 12px; display: flex; gap: 6px; flex-wrap: wrap;">
+            <span class="tag">Python</span><span class="tag">Streamlit</span><span class="tag">NLP</span><span class="tag">RSS</span>
+          </div>
+        </div>
+        <div class="card-number">03</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ OPÇÃO H — Stack Carousel ═══ -->
+  <div class="demo-section container" id="option-h">
+    <div class="demo-label">Opção H</div>
+    <div class="demo-title">Stack — Cards empilhados</div>
+    <div class="demo-desc">O card da frente mostra todos os detalhes. Os de trás ficam empilhados com offset e opacidade reduzida. Clique nas setas ou no card pra avançar. Auto-play com barra de progresso.</div>
+
+    <div class="stack-wrap" id="stackWrap">
+      <div class="stack-card" data-pos="0" onclick="nextStack()">
+        <div class="badge">Meu orgulho</div>
+        <h3 style="font-family: Georgia, serif; font-size: 24px; font-weight: 700; margin: 6px 0;">Agente de IA Autônomo com Gemini</h3>
+        <p style="font-size: 11px; color: var(--muted);">2025 · Python, Google Gemini API, Function Calling, CLI</p>
+        <div class="detail-area">
+          <p style="font-size: 14px; color: var(--text2); line-height: 1.7; margin-top: 14px;">Agente CLI que recebe um prompt em português e sai mexendo no código sozinho. Sim, ele funciona. Não, ele não vai roubar seu emprego (ainda). O modelo por trás é o Gemini 2.0 Flash com function calling.</p>
+          <div style="font-size: 13px; color: var(--accent); font-weight: 500; padding: 8px 12px; background: var(--accent-glow); border-left: 3px solid var(--accent); margin-top: 12px;">→ Agente funcional que corrige bugs e escreve código via linguagem natural</div>
+          <div style="margin-top: 14px; display: flex; gap: 6px; flex-wrap: wrap;">
+            <span class="tag">Python</span><span class="tag">Gemini API</span><span class="tag">Function Calling</span><span class="tag">CLI</span>
+          </div>
+        </div>
+      </div>
+      <div class="stack-card" data-pos="1" onclick="nextStack()">
+        <div class="badge">Esse foi massa de fazer</div>
+        <h3 style="font-family: Georgia, serif; font-size: 24px; font-weight: 700; margin: 6px 0;">Predição de Cliques em Anúncios</h3>
+        <p style="font-size: 11px; color: var(--muted);">2025 · Python, Scikit-learn, XGBoost, SHAP</p>
+        <div class="detail-area">
+          <p style="font-size: 14px; color: var(--text2); line-height: 1.7; margin-top: 14px;">Pipeline de ML pra prever se alguém vai clicar num anúncio. Spoiler: a Regressão Logística ganhou do XGBoost. O tipo de coisa que parece chata mas que muda o resultado final.</p>
+          <div style="font-size: 13px; color: var(--accent); font-weight: 500; padding: 8px 12px; background: var(--accent-glow); border-left: 3px solid var(--accent); margin-top: 12px;">→ AUC de 0.998 — às vezes o modelo simples ganha</div>
+          <div style="margin-top: 14px; display: flex; gap: 6px; flex-wrap: wrap;">
+            <span class="tag">Python</span><span class="tag">Scikit-learn</span><span class="tag">XGBoost</span><span class="tag">SHAP</span>
+          </div>
+        </div>
+      </div>
+      <div class="stack-card" data-pos="2" onclick="nextStack()">
+        <h3 style="font-family: Georgia, serif; font-size: 24px; font-weight: 700; margin: 6px 0;">O que a mídia do Piauí fala sobre IA?</h3>
+        <p style="font-size: 11px; color: var(--muted);">2025 · Python, Streamlit, Pandas, NLP</p>
+        <div class="detail-area">
+          <p style="font-size: 14px; color: var(--text2); line-height: 1.7; margin-top: 14px;">Dashboard que coleta notícias sobre IA no Piauí em tempo real e analisa o sentimento. A mídia local é mais otimista do que eu esperava.</p>
+          <div style="font-size: 13px; color: var(--accent); font-weight: 500; padding: 8px 12px; background: var(--accent-glow); border-left: 3px solid var(--accent); margin-top: 12px;">→ Dashboard funcional com análise de sentimento em tempo real</div>
+          <div style="margin-top: 14px; display: flex; gap: 6px; flex-wrap: wrap;">
+            <span class="tag">Python</span><span class="tag">Streamlit</span><span class="tag">NLP</span><span class="tag">RSS</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="stack-controls">
+      <button onclick="prevStack()">←</button>
+      <div class="stack-dots">
+        <div class="stack-dot active"></div>
+        <div class="stack-dot"></div>
+        <div class="stack-dot"></div>
+      </div>
+      <button onclick="nextStack()">→</button>
+    </div>
+  </div>
+
+  <!-- ═══ OPÇÃO I — Cover Flow 3D ═══ -->
+  <div class="demo-section container" id="option-i">
+    <div class="demo-label">Opção I</div>
+    <div class="demo-title">Cover Flow — Perspectiva 3D</div>
+    <div class="demo-desc">Inspirado no Cover Flow da Apple. O card central fica de frente com detalhes visíveis, os laterais ficam rotacionados em perspectiva. Clique nos laterais pra trocar.</div>
+
+    <div class="coverflow" id="coverflow">
+      <div class="cf-card left" onclick="setCfActive(0)">
+        <div class="badge">Meu orgulho</div>
+        <h3 style="font-family: Georgia, serif; font-size: 22px; font-weight: 700; margin: 4px 0;">Agente de IA Autônomo com Gemini</h3>
+        <p style="font-size: 11px; color: var(--muted);">2025 · Python</p>
+        <div class="cf-detail">
+          <p style="font-size: 14px; color: var(--text2); line-height: 1.7; margin-top: 12px;">Agente CLI que recebe um prompt e sai mexendo no código sozinho. Sim, ele funciona.</p>
+          <div style="font-size: 13px; color: var(--accent); font-weight: 500; padding: 8px 12px; background: var(--accent-glow); border-left: 3px solid var(--accent); margin-top: 12px;">→ Agente funcional via linguagem natural</div>
+          <div style="margin-top: 12px; display: flex; gap: 6px; flex-wrap: wrap;">
+            <span class="tag">Python</span><span class="tag">Gemini API</span><span class="tag">Function Calling</span>
+          </div>
+        </div>
+      </div>
+      <div class="cf-card center" onclick="setCfActive(1)">
+        <div class="badge">Esse foi massa de fazer</div>
+        <h3 style="font-family: Georgia, serif; font-size: 22px; font-weight: 700; margin: 4px 0;">Predição de Cliques em Anúncios</h3>
+        <p style="font-size: 11px; color: var(--muted);">2025 · Python, Scikit-learn</p>
+        <div class="cf-detail">
+          <p style="font-size: 14px; color: var(--text2); line-height: 1.7; margin-top: 12px;">Pipeline de ML pra prever cliques. Spoiler: a Regressão Logística ganhou do XGBoost.</p>
+          <div style="font-size: 13px; color: var(--accent); font-weight: 500; padding: 8px 12px; background: var(--accent-glow); border-left: 3px solid var(--accent); margin-top: 12px;">→ AUC de 0.998 — às vezes o modelo simples ganha</div>
+          <div style="margin-top: 12px; display: flex; gap: 6px; flex-wrap: wrap;">
+            <span class="tag">Python</span><span class="tag">Scikit-learn</span><span class="tag">XGBoost</span><span class="tag">SHAP</span>
+          </div>
+        </div>
+      </div>
+      <div class="cf-card right" onclick="setCfActive(2)">
+        <h3 style="font-family: Georgia, serif; font-size: 22px; font-weight: 700; margin: 4px 0;">O que a mídia do Piauí fala sobre IA?</h3>
+        <p style="font-size: 11px; color: var(--muted);">2025 · Python, Streamlit</p>
+        <div class="cf-detail">
+          <p style="font-size: 14px; color: var(--text2); line-height: 1.7; margin-top: 12px;">Dashboard com coleta de notícias e análise de sentimento em tempo real.</p>
+          <div style="font-size: 13px; color: var(--accent); font-weight: 500; padding: 8px 12px; background: var(--accent-glow); border-left: 3px solid var(--accent); margin-top: 12px;">→ Cobertura surpreendentemente positiva</div>
+          <div style="margin-top: 12px; display: flex; gap: 6px; flex-wrap: wrap;">
+            <span class="tag">Python</span><span class="tag">Streamlit</span><span class="tag">NLP</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ OPÇÃO J — Filmstrip Editorial ═══ -->
+  <div class="demo-section container" id="option-j">
+    <div class="demo-label">Opção J</div>
+    <div class="demo-title">Filmstrip Editorial — Tira de jornal</div>
+    <div class="demo-desc">Cards lado a lado dentro de uma borda dupla editorial. O ativo expande mostrando tudo, os inativos ficam com título e número grande de fundo. O mais "jornal" de todos. Auto-play a cada 5s.</div>
+
+    <div class="filmstrip" id="filmstrip">
+      <div class="film-card active" data-num="01" onclick="setFilmActive(0)">
+        <div class="badge">Meu orgulho</div>
+        <h3 class="film-title" style="font-family: Georgia, serif; font-size: 22px; font-weight: 700; margin: 4px 0;">Agente de IA Autônomo com Gemini</h3>
+        <p style="font-size: 11px; color: var(--muted);">2025 · Python, Google Gemini API</p>
+        <div class="film-detail">
+          <p style="font-size: 14px; color: var(--text2); line-height: 1.7; margin-top: 12px;">Agente CLI que recebe um prompt em português e sai mexendo no código sozinho. Sim, ele funciona. Não, ele não vai roubar seu emprego (ainda).</p>
+          <div style="font-size: 13px; color: var(--accent); font-weight: 500; padding: 8px 12px; background: var(--accent-glow); border-left: 3px solid var(--accent); margin-top: 12px;">→ Agente funcional via linguagem natural</div>
+          <div style="margin-top: 12px; display: flex; gap: 6px; flex-wrap: wrap;">
+            <span class="tag">Python</span><span class="tag">Gemini API</span><span class="tag">Function Calling</span><span class="tag">CLI</span>
+          </div>
+        </div>
+      </div>
+      <div class="film-card" data-num="02" onclick="setFilmActive(1)">
+        <div class="badge">Esse foi massa de fazer</div>
+        <h3 class="film-title" style="font-family: Georgia, serif; font-size: 22px; font-weight: 700; margin: 4px 0;">Predição de Cliques</h3>
+        <p style="font-size: 11px; color: var(--muted);">2025 · ML</p>
+        <div class="film-detail">
+          <p style="font-size: 14px; color: var(--text2); line-height: 1.7; margin-top: 12px;">Pipeline de ML pra prever se alguém vai clicar num anúncio. Spoiler: a Regressão Logística ganhou do XGBoost.</p>
+          <div style="font-size: 13px; color: var(--accent); font-weight: 500; padding: 8px 12px; background: var(--accent-glow); border-left: 3px solid var(--accent); margin-top: 12px;">→ AUC de 0.998</div>
+          <div style="margin-top: 12px; display: flex; gap: 6px; flex-wrap: wrap;">
+            <span class="tag">Python</span><span class="tag">Scikit-learn</span><span class="tag">XGBoost</span><span class="tag">SHAP</span>
+          </div>
+        </div>
+      </div>
+      <div class="film-card" data-num="03" onclick="setFilmActive(2)">
+        <h3 class="film-title" style="font-family: Georgia, serif; font-size: 22px; font-weight: 700; margin: 4px 0;">IA no Piauí</h3>
+        <p style="font-size: 11px; color: var(--muted);">2025 · NLP</p>
+        <div class="film-detail">
+          <p style="font-size: 14px; color: var(--text2); line-height: 1.7; margin-top: 12px;">Dashboard que coleta notícias sobre IA no Piauí em tempo real e analisa o sentimento.</p>
+          <div style="font-size: 13px; color: var(--accent); font-weight: 500; padding: 8px 12px; background: var(--accent-glow); border-left: 3px solid var(--accent); margin-top: 12px;">→ Cobertura surpreendentemente positiva</div>
+          <div style="margin-top: 12px; display: flex; gap: 6px; flex-wrap: wrap;">
+            <span class="tag">Python</span><span class="tag">Streamlit</span><span class="tag">NLP</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="film-indicator" id="filmIndicator">
+      <span class="active"></span>
+      <span></span>
+      <span></span>
+    </div>
+  </div>
+
+  <div style="padding: 40px 0; text-align: center; color: var(--muted); font-size: 13px;">
+    Todas as opções têm auto-play (5s) e pausam no hover/clique.<br>
+    Escolha a que mais combina com o tema jornal.
+  </div>
+
+  <script>
+    // ═══ G — Flex Accordion ═══
+    let flexTimer;
+    function setFlexActive(idx) {
+      document.querySelectorAll('.flex-acc-card').forEach((c, i) => {
+        c.classList.toggle('active', i === idx);
+        const num = c.querySelector('.card-number');
+        if (num) num.style.display = i === idx ? 'none' : 'block';
+      });
+      resetFlexTimer();
+    }
+    function nextFlex() {
+      const cards = document.querySelectorAll('.flex-acc-card');
+      const current = [...cards].findIndex(c => c.classList.contains('active'));
+      setFlexActive((current + 1) % cards.length);
+    }
+    function resetFlexTimer() {
+      clearInterval(flexTimer);
+      flexTimer = setInterval(nextFlex, 5000);
+    }
+    resetFlexTimer();
+    document.getElementById('flexAcc').addEventListener('mouseenter', () => clearInterval(flexTimer));
+    document.getElementById('flexAcc').addEventListener('mouseleave', resetFlexTimer);
+
+    // ═══ H — Stack Carousel ═══
+    let stackIdx = 0;
+    let stackTimer;
+    function updateStack() {
+      const cards = document.querySelectorAll('.stack-card');
+      const dots = document.querySelectorAll('.stack-dot');
+      cards.forEach((c, i) => {
+        const pos = (i - stackIdx + cards.length) % cards.length;
+        c.setAttribute('data-pos', pos);
+      });
+      dots.forEach((d, i) => d.classList.toggle('active', i === stackIdx));
+    }
+    function nextStack() { stackIdx = (stackIdx + 1) % 3; updateStack(); resetStackTimer(); }
+    function prevStack() { stackIdx = (stackIdx - 1 + 3) % 3; updateStack(); resetStackTimer(); }
+    function resetStackTimer() { clearInterval(stackTimer); stackTimer = setInterval(nextStack, 5000); }
+    resetStackTimer();
+    document.getElementById('stackWrap').addEventListener('mouseenter', () => clearInterval(stackTimer));
+    document.getElementById('stackWrap').addEventListener('mouseleave', resetStackTimer);
+
+    // ═══ I — Cover Flow ═══
+    let cfIdx = 1;
+    const cfPositions = ['left', 'center', 'right'];
+    function setCfActive(idx) {
+      cfIdx = idx;
+      const cards = document.querySelectorAll('.cf-card');
+      // Reorder: active in center
+      const order = [
+        (idx - 1 + 3) % 3,
+        idx,
+        (idx + 1) % 3
+      ];
+      cards.forEach((c, i) => {
+        c.className = 'cf-card';
+        if (i === order[0]) c.classList.add('left');
+        else if (i === order[1]) c.classList.add('center');
+        else c.classList.add('right');
+      });
+    }
+
+    // ═══ J — Filmstrip ═══
+    let filmTimer;
+    function setFilmActive(idx) {
+      document.querySelectorAll('.film-card').forEach((c, i) => c.classList.toggle('active', i === idx));
+      document.querySelectorAll('#filmIndicator span').forEach((s, i) => s.classList.toggle('active', i === idx));
+      resetFilmTimer();
+    }
+    function nextFilm() {
+      const cards = document.querySelectorAll('.film-card');
+      const current = [...cards].findIndex(c => c.classList.contains('active'));
+      setFilmActive((current + 1) % cards.length);
+    }
+    function resetFilmTimer() { clearInterval(filmTimer); filmTimer = setInterval(nextFilm, 5000); }
+    resetFilmTimer();
+    document.getElementById('filmstrip').addEventListener('mouseenter', () => clearInterval(filmTimer));
+    document.getElementById('filmstrip').addEventListener('mouseleave', resetFilmTimer);
+  </script>
+</body>
+</html>

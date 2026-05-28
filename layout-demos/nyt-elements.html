@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arsenal Editorial — Showcase</title>
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family: -apple-system, 'Segoe UI', sans-serif; color: #1a1a1a; background: #fdfcfa; line-height: 1.55; overflow-x: hidden; }
+    a { color: inherit; text-decoration: none; }
+    :root { --accent: #6366f1; --accent-light: #818cf8; --accent-glow: rgba(99,102,241,.08); --g200: #e5e5e7; --g400: #9ca3af; --g600: #555; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+    .rule { border: none; border-top: 1px solid var(--g200); margin: 0; }
+    .section-label { font-size: 11px; text-transform: uppercase; letter-spacing: 2px; color: var(--accent); font-weight: 700; padding: 40px 0 8px; }
+    .section-desc { font-size: 14px; color: var(--g600); margin-bottom: 20px; }
+    .element-box { padding: 24px 0; margin-bottom: 32px; }
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s, transform .6s; }
+    .reveal.vis { opacity: 1; transform: translateY(0); }
+
+    /* ═══ 1. BREAKING NEWS TICKER ═══ */
+    .ticker-wrap { overflow: hidden; background: #1a1a1a; color: #fff; font-size: 13px; font-weight: 500; white-space: nowrap; }
+    .ticker-wrap:hover .ticker-content { animation-play-state: paused; }
+    .ticker-content { display: inline-block; animation: ticker 25s linear infinite; padding: 8px 0; }
+    @keyframes ticker { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+    .ticker-tag { display: inline-block; background: var(--accent); color: #fff; font-size: 10px; font-weight: 700; padding: 2px 8px; margin-right: 12px; letter-spacing: 1px; text-transform: uppercase; }
+    .ticker-dot { display: inline-block; width: 4px; height: 4px; border-radius: 50%; background: var(--accent); margin: 0 12px; vertical-align: middle; }
+
+    /* ═══ 2. CABECALHO EDITORIAL ═══ */
+    .edition-line { text-align: center; font-size: 11px; color: var(--g400); letter-spacing: 1px; padding: 12px 0; border-bottom: 1px solid var(--g200); }
+    .edition-headline { text-align: center; font-family: Georgia, serif; font-size: 20px; font-style: italic; color: var(--g600); padding: 16px 0; border-bottom: 2px solid #1a1a1a; }
+
+    /* ═══ 3. TYPING ROTATIVO ═══ */
+    .typing-box { min-height: 60px; padding: 20px 0; }
+    .typing-text { font-family: Georgia, serif; font-size: 36px; font-weight: 700; line-height: 1.15; }
+    .typing-cursor { display: inline-block; width: 2px; height: .85em; background: var(--accent); margin-left: 2px; animation: blink 1s step-end infinite; vertical-align: text-bottom; }
+    @keyframes blink { 50% { opacity: 0; } }
+
+    /* ═══ 4. LIVE BADGE ═══ */
+    .live-badge { display: inline-flex; align-items: center; gap: 8px; padding: 6px 16px; border: 1px solid var(--g200); border-radius: 2px; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; }
+    .live-dot { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; animation: glow 2s ease-in-out infinite; }
+    @keyframes glow { 0%,100% { box-shadow: 0 0 4px rgba(34,197,94,.3); } 50% { box-shadow: 0 0 14px rgba(34,197,94,.6); } }
+    .live-badge-red { border-color: #ef4444; }
+    .live-badge-red .live-dot { background: #ef4444; animation-name: glow-red; }
+    @keyframes glow-red { 0%,100% { box-shadow: 0 0 4px rgba(239,68,68,.3); } 50% { box-shadow: 0 0 14px rgba(239,68,68,.6); } }
+
+    /* ═══ 5. CARDS DE PROJETO COMO MANCHETE ═══ */
+    .news-card { padding: 24px; border: 1px solid var(--g200); transition: all .2s; }
+    .news-card:hover { border-color: rgba(99,102,241,.3); background: var(--accent-glow); }
+    .news-card-category { font-size: 10px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--accent); font-weight: 700; margin-bottom: 8px; }
+    .news-card h3 { font-family: Georgia, serif; font-size: 22px; font-weight: 700; line-height: 1.2; margin-bottom: 8px; }
+    .news-card:hover h3 { color: var(--accent); }
+    .news-card p { font-size: 14px; color: var(--g600); line-height: 1.6; margin-bottom: 10px; }
+    .news-card-byline { font-size: 12px; color: var(--g400); }
+    .news-card-byline a { color: var(--accent); }
+    .news-cards-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 0; }
+    .news-cards-grid .news-card { border-left: none; }
+    .news-cards-grid .news-card:first-child { border-left: 1px solid var(--g200); }
+
+    /* ═══ 6. SCROLLYTELLING ═══ */
+    .scrolly-section { min-height: 200px; padding: 32px 0; }
+    .scrolly-line { opacity: 0; transform: translateY(12px); transition: all .5s; margin-bottom: 12px; }
+    .scrolly-line.vis { opacity: 1; transform: translateY(0); }
+    .scrolly-line h3 { font-family: Georgia, serif; font-size: 28px; font-weight: 700; }
+    .scrolly-line p { font-size: 15px; color: var(--g600); line-height: 1.6; max-width: 600px; }
+    .scrolly-line .highlight { background: var(--accent-glow); padding: 2px 8px; color: var(--accent); font-weight: 600; }
+    .scrolly-line-delay-1 { transition-delay: .1s; }
+    .scrolly-line-delay-2 { transition-delay: .2s; }
+    .scrolly-line-delay-3 { transition-delay: .3s; }
+
+    /* ═══ 7. SIDEBAR DE SKILLS ═══ */
+    .skills-sidebar { border: 1px solid var(--g200); padding: 20px; max-width: 360px; }
+    .skills-sidebar-title { font-size: 10px; text-transform: uppercase; letter-spacing: 2px; font-weight: 700; color: #1a1a1a; padding-bottom: 8px; border-bottom: 2px solid #1a1a1a; margin-bottom: 12px; }
+    .skill-update { display: flex; align-items: baseline; gap: 8px; padding: 6px 0; border-bottom: 1px solid var(--g200); font-size: 13px; }
+    .skill-update:last-child { border-bottom: none; }
+    .skill-update-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); flex-shrink: 0; margin-top: 5px; }
+    .skill-update-tag { font-size: 10px; color: var(--accent); font-weight: 600; text-transform: uppercase; letter-spacing: .5px; margin-left: auto; white-space: nowrap; }
+
+    /* ═══ 8. PAGINA 404 ═══ */
+    .four-oh-four { text-align: center; padding: 60px 0; border: 2px solid var(--g200); max-width: 500px; margin: 0 auto; }
+    .four-oh-four .warning { font-size: 11px; text-transform: uppercase; letter-spacing: 2px; color: var(--accent); font-weight: 700; margin-bottom: 16px; }
+    .four-oh-four h2 { font-family: Georgia, serif; font-size: 32px; font-weight: 700; margin-bottom: 12px; }
+    .four-oh-four p { font-size: 14px; color: var(--g600); line-height: 1.6; }
+    .four-oh-four .btn { display: inline-block; margin-top: 20px; padding: 10px 24px; background: #1a1a1a; color: #fff; font-size: 13px; font-weight: 600; border-radius: 2px; }
+
+    /* Nav */
+    .index-top { display: flex; align-items: center; justify-content: space-between; padding: 20px 0; }
+    .index-top h1 { font-family: Georgia, serif; font-size: 28px; font-weight: 700; }
+    .index-top a { font-size: 13px; color: var(--accent); }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <div class="index-top">
+    <h1>Arsenal Editorial</h1>
+    <a href="nyt-final.html">&larr; Ver layout completo</a>
+  </div>
+  <hr class="rule" style="border-top: 2px solid #1a1a1a;">
+</div>
+
+<!-- ═══════════════════════════════ -->
+<!-- 1. BREAKING NEWS TICKER -->
+<!-- ═══════════════════════════════ -->
+<div class="container"><p class="section-label">1. Breaking News Ticker</p><p class="section-desc">Faixa horizontal rolando. Pausa no hover. Loop infinito. CSS puro.</p></div>
+
+<div class="ticker-wrap">
+  <div class="ticker-content" id="ticker">
+    <span class="ticker-tag">Breaking</span>
+    Analista de Dados disponivel
+    <span class="ticker-dot"></span>
+    Python · SQL · Power BI · Next.js · AWS
+    <span class="ticker-dot"></span>
+    Agentes de IA autonomos
+    <span class="ticker-dot"></span>
+    -73% esforco manual
+    <span class="ticker-dot"></span>
+    -40% tempo de carregamento
+    <span class="ticker-dot"></span>
+    +50 usuarios atendidos
+    <span class="ticker-dot"></span>
+    Certificado AWS Data Engineering
+    <span class="ticker-dot"></span>
+    Teresina, PI — UTC-3
+    <span class="ticker-dot"></span>
+    <!-- duplicate for seamless loop -->
+    <span class="ticker-tag">Breaking</span>
+    Analista de Dados disponivel
+    <span class="ticker-dot"></span>
+    Python · SQL · Power BI · Next.js · AWS
+    <span class="ticker-dot"></span>
+    Agentes de IA autonomos
+    <span class="ticker-dot"></span>
+    -73% esforco manual
+    <span class="ticker-dot"></span>
+    -40% tempo de carregamento
+    <span class="ticker-dot"></span>
+    +50 usuarios atendidos
+    <span class="ticker-dot"></span>
+    Certificado AWS Data Engineering
+    <span class="ticker-dot"></span>
+    Teresina, PI — UTC-3
+    <span class="ticker-dot"></span>
+  </div>
+</div>
+
+<div class="container">
+
+<!-- ═══════════════════════════════ -->
+<!-- 2. CABECALHO EDITORIAL -->
+<!-- ═══════════════════════════════ -->
+<p class="section-label">2. Cabecalho Editorial</p>
+<p class="section-desc">Linha de edicao + manchete italica acima do masthead. Da contexto imediato.</p>
+
+<div class="element-box">
+  <div class="edition-line">Vol. 1 — Edicao No 001 — Teresina, Piaui — <span id="edDate"></span></div>
+  <div class="edition-headline">"Analista de Dados Transforma Caos em Decisoes"</div>
+  <div style="text-align:center;padding:20px 0;">
+    <span style="font-family:Georgia,serif;font-size:44px;font-weight:700;">Vinicius Andrade</span>
+  </div>
+</div>
+
+<hr class="rule">
+
+<!-- ═══════════════════════════════ -->
+<!-- 3. TYPING ROTATIVO -->
+<!-- ═══════════════════════════════ -->
+<p class="section-label">3. Typing Rotativo (3 frases)</p>
+<p class="section-desc">Digita, pausa, apaga e troca para a proxima frase. Loop infinito.</p>
+
+<div class="element-box typing-box">
+  <div class="typing-text" id="rotatingType"></div>
+</div>
+
+<hr class="rule">
+
+<!-- ═══════════════════════════════ -->
+<!-- 4. LIVE BADGES -->
+<!-- ═══════════════════════════════ -->
+<p class="section-label">4. Live Badges (3 variantes)</p>
+<p class="section-desc">Indicador de status. Verde = disponivel. Vermelho = ao vivo / urgente.</p>
+
+<div class="element-box" style="display:flex;gap:16px;flex-wrap:wrap;">
+  <div class="live-badge"><span class="live-dot"></span> Disponivel para projetos</div>
+  <div class="live-badge live-badge-red"><span class="live-dot"></span> Live — Construindo agente de IA</div>
+  <div class="live-badge" style="border-color:var(--accent);"><span class="live-dot" style="background:var(--accent);"></span> Atualizacao recente — Mar 2026</div>
+</div>
+
+<hr class="rule">
+
+<!-- ═══════════════════════════════ -->
+<!-- 5. CARDS DE PROJETO COMO MANCHETE -->
+<!-- ═══════════════════════════════ -->
+<p class="section-label">5. Cards de Projeto como Manchete de Jornal</p>
+<p class="section-desc">Cada projeto vira uma materia editorial com categoria, titulo e byline.</p>
+
+<div class="element-box">
+  <div class="news-cards-grid">
+    <div class="news-card" style="grid-row: span 2;">
+      <div class="news-card-category">IA · Automacao</div>
+      <h3>Agente autonomo corrige bugs e escreve codigo via linguagem natural</h3>
+      <p>Desenvolvedor de Teresina cria agente CLI integrado a Google Gemini API com function calling e sandbox de seguranca. Sistema opera em ciclo continuo e ja processa tarefas complexas sem intervencao humana.</p>
+      <div class="news-card-byline">Por <a href="#">Vinicius Andrade</a> — Python, Gemini API · 2026</div>
+      <div style="margin-top:12px;"><a href="#" style="font-size:13px;color:var(--accent);">▸ Ler materia completa</a></div>
+    </div>
+    <div class="news-card">
+      <div class="news-card-category">Economia · Creditos de Carbono</div>
+      <h3>Plataforma reduz tempo de validacao geoespacial para minutos</h3>
+      <p>Carbon.Agro Exchange conecta produtores rurais a empresas ESG com matching engine FIFO.</p>
+      <div class="news-card-byline">Por <a href="#">Vinicius Andrade</a> — FastAPI, PostGIS · 2026</div>
+    </div>
+    <div class="news-card">
+      <div class="news-card-category">Machine Learning · CTR</div>
+      <h3>Pipeline ML atinge AUC de 0.998 em predicao de cliques</h3>
+      <p>Modelo de Regressao Logistica otimizada supera Random Forest e XGBoost em benchmarking completo.</p>
+      <div class="news-card-byline">Por <a href="#">Vinicius Andrade</a> — Scikit-learn · 2025</div>
+    </div>
+  </div>
+</div>
+
+<hr class="rule">
+
+<!-- ═══════════════════════════════ -->
+<!-- 6. SCROLLYTELLING -->
+<!-- ═══════════════════════════════ -->
+<p class="section-label">6. Scrollytelling</p>
+<p class="section-desc">Conteudo revela linha a linha conforme voce desce. Como uma noticia sendo impressa.</p>
+
+<div class="element-box scrolly-section">
+  <div class="scrolly-line" data-scrolly>
+    <h3>Na FADEX, construo ferramentas para +50 usuarios.</h3>
+  </div>
+  <div class="scrolly-line scrolly-line-delay-1" data-scrolly>
+    <p>Dashboards em <span class="highlight">Next.js/TypeScript</span> integrados ao SQL Server via Prisma ORM.</p>
+  </div>
+  <div class="scrolly-line scrolly-line-delay-2" data-scrolly>
+    <p>Otimizei queries SQL com Redis — <span class="highlight">-40% no carregamento</span> de relatorios Power BI.</p>
+  </div>
+  <div class="scrolly-line scrolly-line-delay-3" data-scrolly>
+    <p>Automatizei pipelines com Python e Selenium — <span class="highlight">-73% de esforco manual</span>.</p>
+  </div>
+</div>
+
+<hr class="rule">
+
+<!-- ═══════════════════════════════ -->
+<!-- 7. SIDEBAR DE SKILLS -->
+<!-- ═══════════════════════════════ -->
+<p class="section-label">7. Skills como "Ultimas Atualizacoes"</p>
+<p class="section-desc">Sidebar de jornal com skills formatadas como noticias recentes.</p>
+
+<div class="element-box">
+  <div class="skills-sidebar">
+    <div class="skills-sidebar-title">Ultimas Atualizacoes</div>
+    <div class="skill-update"><span class="skill-update-dot"></span> Agentes de IA com Google Gemini API <span class="skill-update-tag">Novo</span></div>
+    <div class="skill-update"><span class="skill-update-dot"></span> Next.js + TypeScript dashboards <span class="skill-update-tag">Em producao</span></div>
+    <div class="skill-update"><span class="skill-update-dot"></span> AWS Data Engineering <span class="skill-update-tag">Certificado</span></div>
+    <div class="skill-update"><span class="skill-update-dot"></span> Power BI + DAX avancado <span class="skill-update-tag">Em producao</span></div>
+    <div class="skill-update"><span class="skill-update-dot"></span> Prisma ORM + Redis cache <span class="skill-update-tag">Em producao</span></div>
+    <div class="skill-update"><span class="skill-update-dot"></span> Machine Learning (Scikit-learn, XGBoost) <span class="skill-update-tag">Portfolio</span></div>
+    <div class="skill-update"><span class="skill-update-dot"></span> Python pipelines + Selenium <span class="skill-update-tag">Em producao</span></div>
+  </div>
+</div>
+
+<hr class="rule">
+
+<!-- ═══════════════════════════════ -->
+<!-- 8. PAGINA 404 -->
+<!-- ═══════════════════════════════ -->
+<p class="section-label">8. Pagina 404 Tematica</p>
+<p class="section-desc">Pagina de erro no estilo editorial.</p>
+
+<div class="element-box">
+  <div class="four-oh-four">
+    <div class="warning">&#9888; Edicao Especial</div>
+    <h2>A pagina que voce procura nao foi encontrada.</h2>
+    <p>Nossos reporteres estao<br>investigando o caso.</p>
+    <a href="#" class="btn">Voltar a pagina inicial</a>
+  </div>
+</div>
+
+<hr class="rule" style="border-top:2px solid #1a1a1a;margin-top:40px;">
+<p style="text-align:center;padding:24px 0;font-size:12px;color:var(--g400);">&copy; 2026 Vinicius Andrade &nbsp;·&nbsp; <a href="nyt-final.html" style="color:var(--accent);">Ver layout completo</a> &nbsp;·&nbsp; <a href="index.html" style="color:var(--g400);">&larr; Demos</a></p>
+
+</div>
+
+<script>
+// Dynamic date
+const months = ['Janeiro','Fevereiro','Marco','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+const d = new Date();
+document.getElementById('edDate').textContent = `${months[d.getMonth()]} ${d.getFullYear()}`;
+
+// Rotating typing effect
+const phrases = [
+  'Transformando dados em decisoes.',
+  'Automatizando o que e repetivel.',
+  'Construindo agentes que trabalham por voce.'
+];
+let phraseIdx = 0, charIdx = 0, deleting = false, pauseTimer = 0;
+const typeEl = document.getElementById('rotatingType');
+
+function typeLoop() {
+  const current = phrases[phraseIdx];
+
+  if (!deleting) {
+    charIdx++;
+    typeEl.innerHTML = current.slice(0, charIdx) + '<span class="typing-cursor"></span>';
+    if (charIdx >= current.length) {
+      pauseTimer = 40; // pause ~2s at full text
+      deleting = true;
+    }
+    setTimeout(typeLoop, 45);
+  } else if (pauseTimer > 0) {
+    pauseTimer--;
+    setTimeout(typeLoop, 50);
+  } else {
+    charIdx--;
+    typeEl.innerHTML = current.slice(0, charIdx) + '<span class="typing-cursor"></span>';
+    if (charIdx <= 0) {
+      deleting = false;
+      phraseIdx = (phraseIdx + 1) % phrases.length;
+    }
+    setTimeout(typeLoop, 25);
+  }
+}
+typeLoop();
+
+// Reveal on scroll
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('vis'); });
+}, { threshold: 0.15 });
+document.querySelectorAll('.reveal, [data-scrolly]').forEach(el => obs.observe(el));
+</script>
+
+</body>
+</html>

@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Demo — Opções de Carrossel de Projetos</title>
+  <style>
+    :root {
+      --bg: #fdfcfa;
+      --bg2: #f9f8f5;
+      --bg3: #f3f2ef;
+      --accent: #6366f1;
+      --accent-light: #818cf8;
+      --text: #1a1a1a;
+      --text2: #555;
+      --muted: #9ca3af;
+      --border: #e5e7eb;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); }
+
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+
+    /* Nav */
+    .demo-nav {
+      position: sticky; top: 0; z-index: 50;
+      background: var(--text); color: #fff;
+      padding: 12px 0; text-align: center;
+    }
+    .demo-nav a {
+      color: #fff; text-decoration: none; font-size: 13px; font-weight: 600;
+      margin: 0 12px; padding: 6px 16px; border-radius: 4px;
+      transition: background 0.2s;
+    }
+    .demo-nav a:hover, .demo-nav a.active { background: var(--accent); }
+    .demo-nav h1 { font-size: 14px; font-weight: 400; color: var(--muted); margin-bottom: 8px; }
+
+    /* Section */
+    .demo-section {
+      padding: 60px 0; border-bottom: 2px solid var(--border);
+    }
+    .demo-label {
+      font-size: 11px; text-transform: uppercase; letter-spacing: 2px;
+      color: var(--accent); font-weight: 700; margin-bottom: 4px;
+    }
+    .demo-title {
+      font-family: Georgia, serif; font-size: 28px; font-weight: 700; margin-bottom: 8px;
+    }
+    .demo-desc { font-size: 14px; color: var(--text2); margin-bottom: 32px; max-width: 600px; }
+
+    /* Shared project card styles */
+    .tag { font-size: 10px; padding: 2px 8px; background: var(--bg3); border: 1px solid var(--border); border-radius: 2px; color: var(--text2); }
+    .badge { font-size: 9px; text-transform: uppercase; letter-spacing: 0.8px; color: var(--accent); }
+    .proj-title { font-family: Georgia, serif; font-size: 20px; font-weight: 700; margin: 4px 0; }
+    .proj-summary { font-size: 14px; color: var(--text2); line-height: 1.6; }
+    .proj-meta { font-size: 11px; color: var(--muted); margin-top: 4px; }
+    .proj-result { font-size: 13px; color: var(--accent); font-weight: 500; padding: 8px 12px; background: rgba(99,102,241,0.06); border-left: 3px solid var(--accent); margin-top: 12px; }
+
+    /* ═══════════════════════════════════════════ */
+    /* OPÇÃO A — Newspaper Grid (3 colunas)       */
+    /* ═══════════════════════════════════════════ */
+    .grid-newspaper {
+      display: grid;
+      grid-template-columns: 1fr 1px 1fr 1px 1fr;
+      gap: 0;
+    }
+    .grid-newspaper .col-divider {
+      background: var(--border);
+    }
+    .grid-newspaper .col {
+      padding: 0 20px;
+    }
+    .grid-newspaper .col:first-child { padding-left: 0; }
+    .grid-newspaper .col:last-child { padding-right: 0; }
+    .grid-newspaper .col .proj-title { font-size: 18px; }
+    .grid-newspaper .col .proj-summary { font-size: 13px; }
+
+    /* ═══════════════════════════════════════════ */
+    /* OPÇÃO B — Cards Horizontais (scroll)       */
+    /* ═══════════════════════════════════════════ */
+    .scroll-cards {
+      display: flex;
+      gap: 20px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      padding-bottom: 16px;
+      -webkit-overflow-scrolling: touch;
+    }
+    .scroll-cards::-webkit-scrollbar { height: 4px; }
+    .scroll-cards::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+    .scroll-card {
+      flex: 0 0 340px;
+      scroll-snap-align: start;
+      border: 1px solid var(--border);
+      padding: 24px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .scroll-card:hover {
+      border-color: var(--accent);
+      box-shadow: 0 4px 20px rgba(99,102,241,0.08);
+    }
+
+    /* ═══════════════════════════════════════════ */
+    /* OPÇÃO C — Timeline Vertical                */
+    /* ═══════════════════════════════════════════ */
+    .timeline {
+      position: relative;
+      padding-left: 32px;
+    }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 7px; top: 0; bottom: 0;
+      width: 1px;
+      background: var(--border);
+    }
+    .tl-item {
+      position: relative;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .tl-dot {
+      position: absolute;
+      left: -32px; top: 24px;
+      width: 15px; height: 15px;
+      border-radius: 50%;
+      border: 2px solid var(--accent);
+      background: var(--bg);
+    }
+    .tl-item:first-child .tl-dot {
+      background: var(--accent);
+    }
+
+    /* ═══════════════════════════════════════════ */
+    /* OPÇÃO D — Magazine Featured (1 grande + 2) */
+    /* ═══════════════════════════════════════════ */
+    .mag-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      grid-template-rows: auto auto;
+      gap: 20px;
+    }
+    .mag-main {
+      grid-row: 1 / 3;
+      border: 2px solid var(--border);
+      padding: 32px;
+      position: relative;
+    }
+    .mag-main::before {
+      content: '★ DESTAQUE';
+      position: absolute;
+      top: 12px; right: 12px;
+      font-size: 9px; letter-spacing: 1px;
+      color: var(--accent); font-weight: 700;
+    }
+    .mag-main .proj-title { font-size: 26px; }
+    .mag-side {
+      border: 1px solid var(--border);
+      padding: 24px;
+      transition: border-color 0.2s;
+    }
+    .mag-side:hover { border-color: var(--accent); }
+
+    /* ═══════════════════════════════════════════ */
+    /* OPÇÃO E — Accordion / Expansível           */
+    /* ═══════════════════════════════════════════ */
+    .accordion-item {
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+    }
+    .accordion-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 0;
+      transition: color 0.2s;
+    }
+    .accordion-header:hover { color: var(--accent); }
+    .accordion-header .arrow {
+      font-size: 18px;
+      transition: transform 0.3s;
+      color: var(--muted);
+    }
+    .accordion-body {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease, padding 0.4s ease;
+      padding: 0 0;
+    }
+    .accordion-item.open .accordion-body {
+      max-height: 400px;
+      padding: 0 0 24px 0;
+    }
+    .accordion-item.open .arrow {
+      transform: rotate(180deg);
+      color: var(--accent);
+    }
+    .accordion-item.open .accordion-header {
+      color: var(--accent);
+    }
+
+    /* ═══════════════════════════════════════════ */
+    /* OPÇÃO F — Tabs com conteúdo                */
+    /* ═══════════════════════════════════════════ */
+    .tabs-nav {
+      display: flex;
+      border-bottom: 2px solid var(--border);
+      gap: 0;
+    }
+    .tab-btn {
+      padding: 12px 20px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text2);
+      background: none;
+      border: none;
+      cursor: pointer;
+      position: relative;
+      transition: color 0.2s;
+    }
+    .tab-btn:hover { color: var(--text); }
+    .tab-btn.active {
+      color: var(--accent);
+    }
+    .tab-btn.active::after {
+      content: '';
+      position: absolute;
+      bottom: -2px; left: 0; right: 0;
+      height: 2px;
+      background: var(--accent);
+    }
+    .tab-content {
+      padding: 24px 0;
+      display: none;
+    }
+    .tab-content.active { display: block; }
+  </style>
+</head>
+<body>
+
+  <!-- Nav -->
+  <div class="demo-nav">
+    <h1>Demo — Qual carrossel você prefere?</h1>
+    <a href="#option-a">A · Jornal</a>
+    <a href="#option-b">B · Scroll</a>
+    <a href="#option-c">C · Timeline</a>
+    <a href="#option-d">D · Magazine</a>
+    <a href="#option-e">E · Accordion</a>
+    <a href="#option-f">F · Tabs</a>
+  </div>
+
+  <!-- ═══ OPÇÃO A — Newspaper Grid ═══ -->
+  <div class="demo-section container" id="option-a">
+    <div class="demo-label">Opção A</div>
+    <div class="demo-title">Newspaper Grid — 3 Colunas</div>
+    <div class="demo-desc">Estilo jornal clássico com divisores verticais entre as colunas. Cada projeto é uma "matéria". Ideal pro tema editorial.</div>
+
+    <div class="grid-newspaper">
+      <div class="col">
+        <div class="badge">Meu orgulho</div>
+        <h3 class="proj-title">Agente de IA Autônomo com Gemini</h3>
+        <p class="proj-meta">2025 · Python, Google Gemini API</p>
+        <p class="proj-summary" style="margin-top: 12px;">Agente CLI que recebe um prompt em português e sai mexendo no código sozinho. Sim, ele funciona. Não, ele não vai roubar seu emprego (ainda).</p>
+        <div class="proj-result">→ Agente funcional que corrige bugs via linguagem natural</div>
+      </div>
+      <div class="col-divider"></div>
+      <div class="col">
+        <div class="badge">Esse foi massa de fazer</div>
+        <h3 class="proj-title">Predição de Cliques em Anúncios</h3>
+        <p class="proj-meta">2025 · Python, Scikit-learn, XGBoost</p>
+        <p class="proj-summary" style="margin-top: 12px;">Pipeline de ML pra prever se alguém vai clicar num anúncio. Spoiler: a Regressão Logística ganhou do XGBoost.</p>
+        <div class="proj-result">→ AUC de 0.998 — às vezes o modelo simples ganha</div>
+      </div>
+      <div class="col-divider"></div>
+      <div class="col">
+        <h3 class="proj-title">O que a mídia do Piauí fala sobre IA?</h3>
+        <p class="proj-meta">2025 · Python, Streamlit, NLP</p>
+        <p class="proj-summary" style="margin-top: 12px;">Dashboard que coleta notícias sobre IA no Piauí em tempo real e analisa o sentimento. A mídia local é mais otimista do que eu esperava.</p>
+        <div class="proj-result">→ Dashboard funcional com análise de sentimento</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ OPÇÃO B — Cards Scroll Horizontal ═══ -->
+  <div class="demo-section container" id="option-b">
+    <div class="demo-label">Opção B</div>
+    <div class="demo-title">Cards com Scroll Horizontal</div>
+    <div class="demo-desc">Cards fixos que o usuário arrasta pro lado. Funciona bem em mobile. Mais moderno, menos editorial.</div>
+
+    <div class="scroll-cards">
+      <div class="scroll-card">
+        <div class="badge">Meu orgulho</div>
+        <h3 class="proj-title">Agente de IA Autônomo com Gemini</h3>
+        <p class="proj-meta">2025 · Python, Google Gemini API</p>
+        <p class="proj-summary" style="margin-top: 12px;">Agente CLI que recebe um prompt em português e sai mexendo no código sozinho.</p>
+        <div class="proj-result">→ Agente funcional via linguagem natural</div>
+        <div style="margin-top: 12px; display: flex; gap: 6px; flex-wrap: wrap;">
+          <span class="tag">Python</span>
+          <span class="tag">Gemini API</span>
+          <span class="tag">Function Calling</span>
+        </div>
+      </div>
+      <div class="scroll-card">
+        <div class="badge">Esse foi massa de fazer</div>
+        <h3 class="proj-title">Predição de Cliques em Anúncios</h3>
+        <p class="proj-meta">2025 · Python, Scikit-learn</p>
+        <p class="proj-summary" style="margin-top: 12px;">Pipeline de ML pra prever cliques. Spoiler: a Regressão Logística ganhou do XGBoost.</p>
+        <div class="proj-result">→ AUC de 0.998</div>
+        <div style="margin-top: 12px; display: flex; gap: 6px; flex-wrap: wrap;">
+          <span class="tag">Python</span>
+          <span class="tag">Scikit-learn</span>
+          <span class="tag">SHAP</span>
+        </div>
+      </div>
+      <div class="scroll-card">
+        <h3 class="proj-title">O que a mídia do Piauí fala sobre IA?</h3>
+        <p class="proj-meta">2025 · Python, Streamlit</p>
+        <p class="proj-summary" style="margin-top: 12px;">Dashboard com coleta de notícias e análise de sentimento em tempo real.</p>
+        <div class="proj-result">→ Cobertura local surpreendentemente positiva</div>
+        <div style="margin-top: 12px; display: flex; gap: 6px; flex-wrap: wrap;">
+          <span class="tag">Python</span>
+          <span class="tag">Streamlit</span>
+          <span class="tag">NLP</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ OPÇÃO C — Timeline Vertical ═══ -->
+  <div class="demo-section container" id="option-c">
+    <div class="demo-label">Opção C</div>
+    <div class="demo-title">Timeline Vertical</div>
+    <div class="demo-desc">Projetos em linha do tempo, do mais recente ao mais antigo. Mostra evolução. Combina com a seção de experiência.</div>
+
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="badge">Meu orgulho</div>
+        <h3 class="proj-title">Agente de IA Autônomo com Gemini</h3>
+        <p class="proj-meta">Out 2025 · Python, Google Gemini API, Function Calling</p>
+        <p class="proj-summary" style="margin-top: 8px;">Agente CLI que recebe um prompt em português e sai mexendo no código sozinho. Sim, ele funciona. Não, ele não vai roubar seu emprego (ainda).</p>
+        <div class="proj-result">→ Agente funcional que corrige bugs e escreve código via linguagem natural</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="badge">Esse foi massa de fazer</div>
+        <h3 class="proj-title">Predição de Cliques em Anúncios</h3>
+        <p class="proj-meta">Ago 2025 · Python, Scikit-learn, XGBoost, SHAP</p>
+        <p class="proj-summary" style="margin-top: 8px;">Pipeline de ML pra prever se alguém vai clicar num anúncio. Spoiler: a Regressão Logística ganhou do XGBoost.</p>
+        <div class="proj-result">→ AUC de 0.998 — às vezes o modelo simples ganha</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <h3 class="proj-title">O que a mídia do Piauí fala sobre IA?</h3>
+        <p class="proj-meta">2025 · Python, Streamlit, Pandas, NLP</p>
+        <p class="proj-summary" style="margin-top: 8px;">Dashboard que coleta notícias sobre IA no Piauí em tempo real e analisa o sentimento.</p>
+        <div class="proj-result">→ Dashboard funcional com análise de sentimento em tempo real</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ OPÇÃO D — Magazine (1 grande + 2 pequenos) ═══ -->
+  <div class="demo-section container" id="option-d">
+    <div class="demo-label">Opção D</div>
+    <div class="demo-title">Magazine — 1 Destaque + 2 Laterais</div>
+    <div class="demo-desc">Um projeto grande à esquerda com os outros dois empilhados à direita. Hierarquia visual clara. O "Meu orgulho" ganha destaque natural.</div>
+
+    <div class="mag-grid">
+      <div class="mag-main">
+        <div class="badge">Meu orgulho</div>
+        <h3 class="proj-title">Agente de IA Autônomo com Gemini</h3>
+        <p class="proj-meta">2025 · Python, Google Gemini API, Function Calling, CLI</p>
+        <p class="proj-summary" style="margin-top: 12px;">Agente CLI que recebe um prompt em português e sai mexendo no código sozinho. Sim, ele funciona. Não, ele não vai roubar seu emprego (ainda).</p>
+        <p class="proj-summary" style="margin-top: 8px;">O modelo por trás é o Gemini 2.0 Flash com function calling. Foi o projeto que mais me ensinou sobre como LLMs tomam decisões.</p>
+        <div class="proj-result">→ Agente funcional que corrige bugs e escreve código via linguagem natural</div>
+        <div style="margin-top: 16px; display: flex; gap: 6px; flex-wrap: wrap;">
+          <span class="tag">Python</span>
+          <span class="tag">Gemini API</span>
+          <span class="tag">Function Calling</span>
+          <span class="tag">CLI</span>
+        </div>
+      </div>
+      <div class="mag-side">
+        <div class="badge">Esse foi massa de fazer</div>
+        <h3 class="proj-title" style="font-size: 17px;">Predição de Cliques em Anúncios</h3>
+        <p class="proj-meta">2025 · Python, Scikit-learn</p>
+        <p class="proj-summary" style="margin-top: 8px; font-size: 13px;">Pipeline de ML pra prever cliques. Spoiler: a Regressão Logística ganhou do XGBoost.</p>
+        <div class="proj-result" style="font-size: 12px;">→ AUC de 0.998</div>
+      </div>
+      <div class="mag-side">
+        <h3 class="proj-title" style="font-size: 17px;">O que a mídia do Piauí fala sobre IA?</h3>
+        <p class="proj-meta">2025 · Python, Streamlit</p>
+        <p class="proj-summary" style="margin-top: 8px; font-size: 13px;">Dashboard com coleta de notícias e análise de sentimento em tempo real.</p>
+        <div class="proj-result" style="font-size: 12px;">→ Cobertura surpreendentemente positiva</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ OPÇÃO E — Accordion ═══ -->
+  <div class="demo-section container" id="option-e">
+    <div class="demo-label">Opção E</div>
+    <div class="demo-title">Accordion — Clique pra Expandir</div>
+    <div class="demo-desc">Projetos como lista compacta que expande ao clicar. Economiza espaço, bom pra muitos projetos. Menos visual, mais funcional.</div>
+
+    <div>
+      <div class="accordion-item open">
+        <div class="accordion-header" onclick="this.parentElement.classList.toggle('open')">
+          <div>
+            <span class="badge">Meu orgulho · </span>
+            <span class="proj-title" style="font-size: 18px;">Agente de IA Autônomo com Gemini</span>
+            <span class="proj-meta" style="margin-left: 12px;">2025 · Python</span>
+          </div>
+          <span class="arrow">▼</span>
+        </div>
+        <div class="accordion-body">
+          <p class="proj-summary">Agente CLI que recebe um prompt em português e sai mexendo no código sozinho. Sim, ele funciona. Não, ele não vai roubar seu emprego (ainda).</p>
+          <div class="proj-result">→ Agente funcional que corrige bugs e escreve código via linguagem natural</div>
+          <div style="margin-top: 12px; display: flex; gap: 6px; flex-wrap: wrap;">
+            <span class="tag">Python</span>
+            <span class="tag">Gemini API</span>
+            <span class="tag">Function Calling</span>
+          </div>
+        </div>
+      </div>
+      <div class="accordion-item">
+        <div class="accordion-header" onclick="this.parentElement.classList.toggle('open')">
+          <div>
+            <span class="badge">Esse foi massa de fazer · </span>
+            <span class="proj-title" style="font-size: 18px;">Predição de Cliques em Anúncios</span>
+            <span class="proj-meta" style="margin-left: 12px;">2025 · ML</span>
+          </div>
+          <span class="arrow">▼</span>
+        </div>
+        <div class="accordion-body">
+          <p class="proj-summary">Pipeline de ML pra prever se alguém vai clicar num anúncio. Spoiler: a Regressão Logística ganhou do XGBoost.</p>
+          <div class="proj-result">→ AUC de 0.998 — às vezes o modelo simples ganha</div>
+          <div style="margin-top: 12px; display: flex; gap: 6px; flex-wrap: wrap;">
+            <span class="tag">Python</span>
+            <span class="tag">Scikit-learn</span>
+            <span class="tag">XGBoost</span>
+            <span class="tag">SHAP</span>
+          </div>
+        </div>
+      </div>
+      <div class="accordion-item">
+        <div class="accordion-header" onclick="this.parentElement.classList.toggle('open')">
+          <div>
+            <span class="proj-title" style="font-size: 18px;">O que a mídia do Piauí fala sobre IA?</span>
+            <span class="proj-meta" style="margin-left: 12px;">2025 · NLP</span>
+          </div>
+          <span class="arrow">▼</span>
+        </div>
+        <div class="accordion-body">
+          <p class="proj-summary">Dashboard que coleta notícias sobre IA no Piauí em tempo real e analisa o sentimento.</p>
+          <div class="proj-result">→ Dashboard funcional com análise de sentimento em tempo real</div>
+          <div style="margin-top: 12px; display: flex; gap: 6px; flex-wrap: wrap;">
+            <span class="tag">Python</span>
+            <span class="tag">Streamlit</span>
+            <span class="tag">NLP</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ OPÇÃO F — Tabs ═══ -->
+  <div class="demo-section container" id="option-f">
+    <div class="demo-label">Opção F</div>
+    <div class="demo-title">Tabs — Um projeto por aba</div>
+    <div class="demo-desc">Navegação por abas. Cada projeto é uma aba. Limpo e direto. Parecido com o carrossel atual mas sem auto-play.</div>
+
+    <div class="tabs-nav">
+      <button class="tab-btn active" onclick="switchTab(0)">🏆 Agente de IA</button>
+      <button class="tab-btn" onclick="switchTab(1)">🔥 Predição de Cliques</button>
+      <button class="tab-btn" onclick="switchTab(2)">📰 IA no Piauí</button>
+    </div>
+
+    <div class="tab-content active" id="tab-0">
+      <div class="badge">Meu orgulho</div>
+      <h3 class="proj-title" style="font-size: 24px;">Agente de IA Autônomo com Gemini</h3>
+      <p class="proj-meta">2025 · Python, Google Gemini API, Function Calling, CLI</p>
+      <p class="proj-summary" style="margin-top: 12px;">Agente CLI que recebe um prompt em português e sai mexendo no código sozinho. Sim, ele funciona. Não, ele não vai roubar seu emprego (ainda). O modelo por trás é o Gemini 2.0 Flash com function calling.</p>
+      <div class="proj-result">→ Agente funcional que corrige bugs e escreve código via linguagem natural</div>
+      <div style="margin-top: 16px; display: flex; gap: 6px; flex-wrap: wrap;">
+        <span class="tag">Python</span>
+        <span class="tag">Gemini API</span>
+        <span class="tag">Function Calling</span>
+        <span class="tag">CLI</span>
+      </div>
+    </div>
+    <div class="tab-content" id="tab-1">
+      <div class="badge">Esse foi massa de fazer</div>
+      <h3 class="proj-title" style="font-size: 24px;">Predição de Cliques em Anúncios</h3>
+      <p class="proj-meta">2025 · Python, Scikit-learn, XGBoost, SHAP</p>
+      <p class="proj-summary" style="margin-top: 12px;">Pipeline de ML pra prever se alguém vai clicar num anúncio. Spoiler: a Regressão Logística ganhou do XGBoost. O tipo de coisa que parece chata mas que muda o resultado final.</p>
+      <div class="proj-result">→ AUC de 0.998 — às vezes o modelo simples ganha</div>
+      <div style="margin-top: 16px; display: flex; gap: 6px; flex-wrap: wrap;">
+        <span class="tag">Python</span>
+        <span class="tag">Scikit-learn</span>
+        <span class="tag">XGBoost</span>
+        <span class="tag">SHAP</span>
+        <span class="tag">Pandas</span>
+      </div>
+    </div>
+    <div class="tab-content" id="tab-2">
+      <h3 class="proj-title" style="font-size: 24px;">O que a mídia do Piauí fala sobre IA?</h3>
+      <p class="proj-meta">2025 · Python, Streamlit, Pandas, NLP, RSS</p>
+      <p class="proj-summary" style="margin-top: 12px;">Dashboard que coleta notícias sobre IA no Piauí em tempo real e analisa o sentimento. A mídia local é mais otimista do que eu esperava. A maioria das matérias foca em oportunidades, não em ameaças.</p>
+      <div class="proj-result">→ Dashboard funcional com análise de sentimento em tempo real</div>
+      <div style="margin-top: 16px; display: flex; gap: 6px; flex-wrap: wrap;">
+        <span class="tag">Python</span>
+        <span class="tag">Streamlit</span>
+        <span class="tag">Pandas</span>
+        <span class="tag">NLP</span>
+        <span class="tag">RSS</span>
+      </div>
+    </div>
+  </div>
+
+  <div style="padding: 40px 0; text-align: center; color: var(--muted); font-size: 13px;">
+    Escolha a opção que mais combina com o tema jornal do portfólio.<br>
+    Pode combinar elementos — ex: grid de jornal com accordion nos detalhes.
+  </div>
+
+  <script>
+    function switchTab(index) {
+      document.querySelectorAll('.tab-btn').forEach((btn, i) => {
+        btn.classList.toggle('active', i === index);
+      });
+      document.querySelectorAll('.tab-content').forEach((content, i) => {
+        content.classList.toggle('active', i === index);
+      });
+    }
+  </script>
+</body>
+</html>

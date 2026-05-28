@@ -1,0 +1,27 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm install:*)",
+      "Bash(npm run:*)",
+      "Bash(find node_modules/geist -name *.woff2)",
+      "Bash(npx next-sitemap:*)",
+      "Bash(npx kill-port:*)",
+      "Bash(node -e \":*)",
+      "Bash(node scripts/seed.mjs)",
+      "WebFetch(domain:www.researchgate.net)",
+      "Bash(curl -sL -A \"Mozilla/5.0\" \"https://www.researchgate.net/publication/397355753_An_Open-Source_Web_Platform_for_Sentinel-2_Multispectral_Analysis_in_Smallholder_Agriculture_Design_Implementation_and_Validation\")",
+      "Bash(node scripts/update.mjs)",
+      "Bash(node scripts/theme.mjs A)",
+      "Bash(node scripts/theme.mjs C)",
+      "Bash(node scripts/update-skills.mjs)",
+      "Bash(node scripts/update-tag.mjs)",
+      "Bash(node scripts/migrate-dynamic.mjs)",
+      "WebFetch(domain:www.nytimes.com)",
+      "Bash(node scripts/update-cv.mjs)"
+    ],
+    "additionalDirectories": [
+      "\\tmp",
+      "C:\\Users\\075239193\\Documents\\projetos\\portfolio\\app\\[locale]\\uses"
+    ]
+  }
+}

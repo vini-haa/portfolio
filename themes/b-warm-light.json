@@ -1,0 +1,30 @@
+{
+  "name": "Warm Light",
+  "description": "Acolhedor — fundo off-white quente, accent esmeralda. Vibe: Cal.com, Resend.",
+  "css": {
+    "--bg-primary": "#fefefe",
+    "--bg-secondary": "#f8f7f4",
+    "--bg-tertiary": "#efeee9",
+    "--accent": "#10b981",
+    "--accent-glow": "rgba(16, 185, 129, 0.1)",
+    "--text-primary": "#1c1917",
+    "--text-secondary": "#78716c",
+    "--text-muted": "#a8a29e",
+    "--border": "#e7e5e4",
+    "--border-hover": "rgba(16, 185, 129, 0.3)"
+  },
+  "tailwind": {
+    "bg-primary": "#fefefe",
+    "bg-secondary": "#f8f7f4",
+    "bg-tertiary": "#efeee9",
+    "accent": "#10b981",
+    "accent-glow": "rgba(16, 185, 129, 0.1)",
+    "text-primary": "#1c1917",
+    "text-secondary": "#78716c",
+    "text-muted": "#a8a29e",
+    "border": "#e7e5e4",
+    "border-hover": "rgba(16, 185, 129, 0.3)"
+  },
+  "fontDisplay": "var(--font-geist-sans)",
+  "htmlClass": ""
+}

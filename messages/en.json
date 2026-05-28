@@ -1,0 +1,165 @@
+{
+  "metadata": {
+    "title": "Vinicius Andrade — Full Stack Developer",
+    "description": "Vinicius Andrade's portfolio. Full Stack Developer with a background in data and BI. Next.js, TypeScript, Python, SQL Server."
+  },
+  "nav": {
+    "home": "Home",
+    "projects": "Projects",
+    "studies": "Studies",
+    "about": "About",
+    "now": "Now",
+    "uses": "Uses",
+    "contact": "Contact"
+  },
+  "hero": {
+    "greeting": "Hi, I'm",
+    "name": "Vinicius Andrade",
+    "role": "// Full Stack Developer · Data Analyst · Powered by coffee and SQL",
+    "description": "I build systems from database to UI. Sometimes they even work on the first try.",
+    "cta_projects": "View projects",
+    "cta_contact": "Get in touch"
+  },
+  "availability": {
+    "available": "Available for projects",
+    "busy": "Currently busy",
+    "consulting": "Available for consulting"
+  },
+  "stats": {
+    "effort_label": "manual effort reduced",
+    "loading_label": "faster loading",
+    "users_label": "users served",
+    "languages_label": "in production"
+  },
+  "sections": {
+    "featured_projects": "Featured projects",
+    "view_all_projects": "View all projects",
+    "skills": "Skills",
+    "cta_title": "Let's work together?",
+    "cta_description": "Need a dashboard, an automation, or a web app? I'm available for freelance. I respond quickly, deliver with documentation, and the deploy won't wait until next week.",
+    "cta_button": "Get in touch",
+    "cta_upwork": "Upwork",
+    "cta_99freelas": "99Freelas",
+    "cta_workana": "Workana"
+  },
+  "projects": {
+    "title": "Projects",
+    "description": "Projects I've built — from database to UI, plus dashboards and automations.",
+    "all": "All",
+    "view_project": "View project",
+    "most_viewed": "My pride",
+    "fun_project": "This one was fun to build",
+    "result": "Result",
+    "empty": "No projects found in this category.",
+    "back": "Back to projects",
+    "next_project": "Next project",
+    "demo": "View demo",
+    "source": "Source code",
+    "grid": "Grid",
+    "timeline": "Timeline",
+    "categories": {
+      "dashboard": "Dashboard",
+      "automation": "Automation",
+      "saas": "SaaS",
+      "study": "Study",
+      "tool": "Tool",
+      "ai": "AI"
+    }
+  },
+  "skills": {
+    "categories": {
+      "backend": "Analysis & Data",
+      "frontend": "Frontend",
+      "database": "Database",
+      "infra": "Infra & DevOps",
+      "automation": "Automation",
+      "ai": "AI"
+    }
+  },
+  "studies": {
+    "title": "Studies",
+    "description": "Technical articles, analyses, and experiments.",
+    "read_more": "Read more",
+    "back": "Back to studies",
+    "min_read": "min read",
+    "empty": "No studies published yet."
+  },
+  "about": {
+    "title": "About me",
+    "experience": "Experience",
+    "certifications": "Certifications",
+    "education": "Education",
+    "p1": "I'm a full stack developer at FADEX, where I build applications end to end — from the database to the UI. I work with Next.js, TypeScript, SQL Server and Prisma ORM daily, and use Docker to keep everything running the same in dev and production.",
+    "p2": "Before becoming a dev, I spent almost two years working with data and BI at the same company. I built dashboards in Power BI and Next.js, automated pipelines with Python and Selenium, and worked directly with business teams to turn their needs into metrics and KPIs. That background helps me think differently — I understand what the user needs to see and how the data gets there.",
+    "p3": "Some numbers along the way: cut report loading time by 40% with Redis caching, built dashboards used by 50+ people, reduced manual data ingestion effort by 73%, and created monitors that detect anomalies 50% faster.",
+    "p4": "I'm also available for freelance work — dashboards, data pipelines, automations, and web apps. I respond quickly and deliver with documentation. But if it's debugging CSS at 3 AM, coffee's on you.",
+    "languages": "Languages",
+    "platforms": "Freelance platforms",
+    "location": "Brazil"
+  },
+  "now": {
+    "title": "Now",
+    "description": "What I'm doing right now.",
+    "updated": "Last updated",
+    "fallback": "Coming soon."
+  },
+  "uses": {
+    "title": "Uses",
+    "description": "Tools and technologies I use daily.",
+    "editor": "Editor",
+    "editor_items": {
+      "vscode": { "name": "VS Code", "description": "Main editor with Catppuccin Mocha theme" },
+      "cursor": { "name": "Cursor", "description": "AI-powered IDE for pair programming" },
+      "neovim": { "name": "Neovim", "description": "For quick terminal edits" }
+    },
+    "terminal": "Terminal",
+    "terminal_items": {
+      "wt": { "name": "Windows Terminal", "description": "Main terminal with Oh My Posh" },
+      "zsh": { "name": "Zsh", "description": "Shell with zinit plugins" },
+      "tmux": { "name": "tmux", "description": "Session multiplexer" }
+    },
+    "stack": "Main stack",
+    "stack_items": {
+      "python": { "name": "Python", "description": "Pipelines, automations, machine learning" },
+      "sql": { "name": "SQL Server (T-SQL)", "description": "Optimized queries, ETL" },
+      "powerbi": { "name": "Power BI", "description": "Dashboards, DAX, data storytelling" },
+      "typescript": { "name": "TypeScript", "description": "Frontend and Node.js APIs" },
+      "nextjs": { "name": "Next.js", "description": "Main web framework" },
+      "supabase": { "name": "Supabase", "description": "Backend as a Service with PostgreSQL" }
+    },
+    "extensions": "VS Code Extensions",
+    "extensions_items": {
+      "copilot": { "name": "GitHub Copilot", "description": "AI code assistant" },
+      "prettier": { "name": "Prettier", "description": "Automatic formatting" },
+      "eslint": { "name": "ESLint", "description": "TypeScript linting" },
+      "gitlens": { "name": "GitLens", "description": "Advanced Git integration" }
+    },
+    "hardware": "Hardware",
+    "hardware_items": {
+      "notebook": { "name": "Notebook", "description": "Main development setup" },
+      "monitor": { "name": "External monitor", "description": "Secondary screen for productivity" },
+      "headphone": { "name": "Headset", "description": "For focus and meetings" }
+    }
+  },
+  "contact": {
+    "title": "Contact",
+    "description": "Send me a message and I'll respond within 24h.",
+    "name": "Name",
+    "email": "Email",
+    "message": "Message",
+    "send": "Send message",
+    "sending": "Sending...",
+    "success": "Message sent successfully!",
+    "error": "Error sending message. Please try again.",
+    "timezone": "Brazil",
+    "response_time": "Response time",
+    "or_find_me": "Or find me on",
+    "name_required": "Name is required",
+    "email_required": "Email is required",
+    "email_invalid": "Invalid email",
+    "message_required": "Message is required"
+  },
+  "footer": {
+    "rights": "All rights reserved."
+  }
+}

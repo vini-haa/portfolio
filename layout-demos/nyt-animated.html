@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vinicius Andrade — Living Editorial</title>
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, 'Segoe UI', system-ui, sans-serif;
+      color: #1a1a1a;
+      background: #fff;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+
+    /* ── Accent palette ── */
+    :root {
+      --accent: #6366f1;
+      --accent-light: #818cf8;
+      --accent-glow: rgba(99, 102, 241, 0.08);
+      --accent-border: rgba(99, 102, 241, 0.25);
+      --gray-100: #f7f7f8;
+      --gray-200: #e5e5e7;
+      --gray-400: #9ca3af;
+      --gray-600: #555;
+    }
+
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+    .rule { border: none; border-top: 1px solid var(--gray-200); margin: 0; }
+    .rule-bold { border-top: 2px solid #1a1a1a; }
+
+    /* ── Reveal animation ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+
+    /* ── Slide from left ── */
+    .slide-left {
+      opacity: 0;
+      transform: translateX(-30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .slide-left.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    /* ── Top bar ── */
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 10px 0; font-size: 12px; color: var(--gray-400);
+    }
+    .topbar a { color: var(--gray-600); transition: color .2s; }
+    .topbar a:hover { color: var(--accent); }
+
+    /* ── Masthead ── */
+    .masthead { text-align: center; padding: 20px 0 16px; }
+    .masthead-title {
+      font-family: Georgia, serif; font-size: 48px; font-weight: 700;
+      letter-spacing: 0.5px; line-height: 1;
+    }
+    .masthead-subtitle {
+      font-size: 13px; color: var(--accent); margin-top: 8px;
+      letter-spacing: 3px; text-transform: uppercase; font-weight: 500;
+    }
+
+    /* ── Nav ── */
+    .nav-strip {
+      display: flex; align-items: center; justify-content: center;
+      gap: 28px; padding: 11px 0; font-size: 13px; font-weight: 500;
+    }
+    .nav-strip a { color: #444; transition: color .2s; position: relative; }
+    .nav-strip a:hover { color: var(--accent); }
+    .nav-strip a::after {
+      content: ''; position: absolute; bottom: -4px; left: 0; right: 0;
+      height: 2px; background: var(--accent); transform: scaleX(0);
+      transition: transform .25s ease;
+    }
+    .nav-strip a:hover::after { transform: scaleX(1); }
+    .lang-toggle {
+      margin-left: auto; font-size: 11px; color: var(--gray-400);
+      border: 1px solid var(--gray-200); padding: 3px 10px; border-radius: 3px;
+      transition: border-color .2s;
+    }
+    .lang-toggle:hover { border-color: var(--accent-border); }
+
+    /* ── Availability ── */
+    .avail-bar {
+      display: flex; align-items: center; gap: 8px;
+      padding: 10px 0; font-size: 13px; color: var(--gray-600);
+    }
+    .avail-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: #22c55e; box-shadow: 0 0 8px rgba(34, 197, 94, 0.5);
+      animation: pulse-dot 2s ease-in-out infinite;
+    }
+    @keyframes pulse-dot {
+      0%, 100% { box-shadow: 0 0 4px rgba(34,197,94,0.3); transform: scale(1); }
+      50% { box-shadow: 0 0 12px rgba(34,197,94,0.6); transform: scale(1.15); }
+    }
+
+    /* ── Hero grid ── */
+    .hero-grid {
+      display: grid; grid-template-columns: 1.6fr 1px 1fr;
+      gap: 0; padding: 28px 0 24px;
+    }
+    .hero-divider { background: var(--gray-200); }
+    .hero-main { padding-right: 32px; }
+    .hero-main h2 {
+      font-family: Georgia, serif; font-size: 42px; font-weight: 700;
+      line-height: 1.08; margin-bottom: 14px; letter-spacing: -0.5px;
+    }
+    .hero-main p { font-size: 16px; color: var(--gray-600); line-height: 1.65; margin-bottom: 14px; }
+    .hero-stack {
+      font-size: 12px; color: var(--gray-400); margin-bottom: 20px;
+      letter-spacing: 0.5px;
+    }
+    .hero-stack span { color: var(--accent); font-weight: 600; }
+    .ctas { display: flex; gap: 10px; }
+    .btn {
+      padding: 10px 24px; font-size: 13px; font-weight: 600;
+      border-radius: 4px; transition: all .2s; cursor: pointer; border: none;
+    }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-accent:hover { background: var(--accent-light); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(99,102,241,.25); }
+    .btn-ghost { background: transparent; border: 1px solid var(--gray-200); color: #333; }
+    .btn-ghost:hover { border-color: var(--accent-border); color: var(--accent); }
+
+    /* Hero stats */
+    .hero-side { padding-left: 32px; }
+    .stat-item { margin-bottom: 22px; }
+    .stat-value {
+      font-family: Georgia, serif; font-size: 48px; font-weight: 700;
+      line-height: 1; color: var(--accent);
+      background: linear-gradient(135deg, var(--accent), var(--accent-light));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .stat-label { font-size: 13px; color: var(--gray-400); margin-top: 4px; }
+    .stat-bar {
+      height: 3px; background: var(--gray-100); border-radius: 2px;
+      margin-top: 6px; overflow: hidden;
+    }
+    .stat-bar-fill {
+      height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent-light));
+      border-radius: 2px; width: 0; transition: width 1.2s ease;
+    }
+    .hero-links {
+      font-size: 13px; color: var(--gray-400); line-height: 2;
+      border-top: 1px solid var(--gray-200); padding-top: 16px; margin-top: 8px;
+    }
+    .hero-links a { color: var(--gray-600); transition: color .2s; }
+    .hero-links a:hover { color: var(--accent); }
+
+    /* ── Section headers ── */
+    .section-header {
+      display: flex; align-items: baseline; justify-content: space-between;
+      padding: 18px 0 10px;
+    }
+    .section-header h2 { font-family: Georgia, serif; font-size: 18px; font-weight: 700; }
+    .section-header a {
+      font-size: 12px; color: var(--accent); transition: opacity .2s;
+    }
+    .section-header a:hover { opacity: .7; }
+
+    /* ── Featured project (large left + side right) ── */
+    .feat-grid {
+      display: grid; grid-template-columns: 1.6fr 1px 1fr;
+      gap: 0; padding: 20px 0;
+    }
+    .feat-main { padding-right: 28px; }
+    .feat-badge {
+      display: inline-block; font-size: 10px; text-transform: uppercase;
+      letter-spacing: 1px; padding: 3px 10px; color: var(--accent);
+      border: 1px solid var(--accent-border); border-radius: 2px;
+      margin-bottom: 10px; position: relative; overflow: hidden;
+    }
+    .feat-badge::before {
+      content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(99,102,241,.15), transparent);
+      animation: shimmer 3s infinite;
+    }
+    @keyframes shimmer { 0% { left: -100%; } 100% { left: 200%; } }
+    .feat-main h3 {
+      font-family: Georgia, serif; font-size: 28px; font-weight: 700;
+      line-height: 1.15; margin-bottom: 6px; transition: color .2s;
+    }
+    .feat-main:hover h3 { color: var(--accent); }
+    .feat-byline { font-size: 12px; color: var(--gray-400); margin-bottom: 10px; }
+    .feat-main p { font-size: 15px; color: var(--gray-600); line-height: 1.6; margin-bottom: 10px; }
+    .feat-result {
+      font-size: 13px; color: var(--accent); font-weight: 500;
+      padding: 8px 12px; background: var(--accent-glow);
+      border-left: 3px solid var(--accent); margin-bottom: 14px;
+    }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip {
+      font-size: 11px; padding: 3px 10px; background: var(--gray-100);
+      border: 1px solid var(--gray-200); color: var(--gray-600);
+      border-radius: 3px; transition: all .2s;
+    }
+    .chip:hover { border-color: var(--accent-border); color: var(--accent); }
+
+    /* Side articles */
+    .feat-side { padding-left: 28px; }
+    .side-item {
+      padding: 16px 0; border-bottom: 1px solid var(--gray-200);
+      transition: background .2s; margin: 0 -8px; padding-left: 8px; padding-right: 8px;
+    }
+    .side-item:last-child { border-bottom: none; }
+    .side-item:hover { background: var(--accent-glow); }
+    .side-item h4 {
+      font-family: Georgia, serif; font-size: 16px; font-weight: 700;
+      line-height: 1.25; margin-bottom: 3px; transition: color .2s;
+    }
+    .side-item:hover h4 { color: var(--accent); }
+    .side-meta { font-size: 11px; color: var(--gray-400); }
+    .side-item p { font-size: 13px; color: var(--gray-600); margin-top: 4px; }
+    .side-arrow {
+      float: right; color: var(--gray-200); font-size: 16px;
+      transition: all .25s; margin-top: 2px;
+    }
+    .side-item:hover .side-arrow { color: var(--accent); transform: translate(3px, -3px); }
+
+    /* ── 3-column grid ── */
+    .three-col {
+      display: grid; grid-template-columns: 1fr 1px 1fr 1px 1fr;
+      gap: 0; padding: 20px 0;
+    }
+    .col-div { background: var(--gray-200); }
+    .col-art { padding: 0 20px; transition: background .2s; margin: -4px; padding-top: 4px; padding-bottom: 4px; }
+    .col-art:first-child { padding-left: 0; margin-left: 0; }
+    .col-art:last-child { padding-right: 0; margin-right: 0; }
+    .col-art:hover { background: var(--accent-glow); }
+    .col-art h4 {
+      font-family: Georgia, serif; font-size: 16px; font-weight: 700;
+      line-height: 1.25; margin-bottom: 4px; transition: color .2s;
+    }
+    .col-art:hover h4 { color: var(--accent); }
+    .col-art .meta { font-size: 11px; color: var(--gray-400); margin-bottom: 6px; }
+    .col-art p { font-size: 13px; color: var(--gray-600); line-height: 1.5; }
+
+    /* ── Skills ── */
+    .skills-grid {
+      display: grid; grid-template-columns: repeat(5, 1fr);
+      gap: 28px; padding: 16px 0 28px;
+    }
+    .skill-col h4 {
+      font-size: 10px; text-transform: uppercase; letter-spacing: 1.5px;
+      color: var(--accent); margin-bottom: 10px; font-weight: 700;
+    }
+    .skill-col ul { list-style: none; font-size: 13px; color: #444; line-height: 2.2; }
+    .skill-col li { transition: all .2s; cursor: default; padding-left: 0; }
+    .skill-col li:hover { color: var(--accent); padding-left: 6px; }
+
+    /* ── Experience ── */
+    .exp-list { padding: 16px 0; }
+    .exp-item {
+      display: grid; grid-template-columns: 140px 1fr;
+      gap: 24px; padding: 18px 0; border-bottom: 1px solid var(--gray-200);
+    }
+    .exp-item:last-child { border-bottom: none; }
+    .exp-period { font-size: 12px; color: var(--gray-400); padding-top: 4px; }
+    .exp-item h4 {
+      font-family: Georgia, serif; font-size: 17px; font-weight: 700; margin-bottom: 2px;
+    }
+    .exp-role { font-size: 13px; color: var(--accent); font-weight: 500; margin-bottom: 6px; }
+    .exp-item p { font-size: 13px; color: var(--gray-600); line-height: 1.6; }
+    .exp-highlight {
+      display: inline-block; background: var(--accent-glow);
+      padding: 1px 6px; border-radius: 2px; font-weight: 600; color: var(--accent);
+    }
+
+    /* ── Certs ── */
+    .cert-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 8px; padding: 16px 0;
+    }
+    .cert-item {
+      padding: 12px 16px; border: 1px solid var(--gray-200);
+      border-radius: 4px; transition: all .2s;
+    }
+    .cert-item:hover { border-color: var(--accent-border); background: var(--accent-glow); }
+    .cert-name { font-size: 13px; font-weight: 600; }
+    .cert-detail { font-size: 11px; color: var(--gray-400); }
+
+    /* ── CTA ── */
+    .cta-bar {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 32px 0;
+    }
+    .cta-bar h3 { font-family: Georgia, serif; font-size: 24px; font-weight: 700; }
+    .cta-bar p { font-size: 14px; color: var(--gray-600); margin-top: 2px; }
+
+    /* ── Footer ── */
+    .footer {
+      padding: 24px 0; font-size: 12px; color: var(--gray-400);
+      display: flex; justify-content: space-between;
+    }
+    .footer a { color: var(--gray-600); transition: color .2s; }
+    .footer a:hover { color: var(--accent); }
+
+    /* ── Languages inline ── */
+    .langs { display: flex; gap: 28px; padding: 16px 0; font-size: 14px; }
+    .langs strong { color: #1a1a1a; }
+    .langs span { color: var(--gray-400); }
+  </style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- Top bar -->
+  <div class="topbar reveal">
+    <span>Quarta, 26 de Marco de 2026</span>
+    <div style="display:flex;gap:16px;">
+      <a href="#">GitHub</a>
+      <a href="#">LinkedIn</a>
+      <a href="#">vhandrade.a@outlook.com</a>
+    </div>
+  </div>
+  <hr class="rule">
+
+  <!-- Masthead -->
+  <div class="masthead reveal">
+    <div class="masthead-title">Vinicius Andrade</div>
+    <div class="masthead-subtitle">Analista de Dados & Business Intelligence</div>
+  </div>
+  <hr class="rule-bold">
+
+  <!-- Nav -->
+  <nav class="nav-strip reveal">
+    <a href="#projetos">Projetos</a>
+    <a href="#estudos">Estudos</a>
+    <a href="#skills">Habilidades</a>
+    <a href="#experiencia">Experiencia</a>
+    <a href="#contato">Contato</a>
+    <span class="lang-toggle">PT / EN</span>
+  </nav>
+  <hr class="rule">
+
+  <!-- Availability -->
+  <div class="avail-bar reveal">
+    <span class="avail-dot"></span>
+    Disponivel para projetos &nbsp;·&nbsp; Timon, MA — UTC-3
+  </div>
+  <hr class="rule-bold">
+
+  <!-- ═══ HERO ═══ -->
+  <div class="hero-grid">
+    <div class="hero-main slide-left">
+      <h2>Transformo dados operacionais em decisoes.</h2>
+      <p>Especialista em dashboards, pipelines Python e agentes de IA aplicados a negocios reais. Na FADEX, construo ferramentas para +50 usuarios internos.</p>
+      <div class="hero-stack">
+        <span>Python</span> · <span>SQL Server</span> · <span>Power BI</span> · <span>Next.js</span> · <span>AWS</span>
+      </div>
+      <div class="ctas">
+        <a href="#projetos" class="btn btn-accent">Ver projetos</a>
+        <a href="#contato" class="btn btn-ghost">Entrar em contato</a>
+      </div>
+    </div>
+    <div class="hero-divider"></div>
+    <div class="hero-side">
+      <div class="stat-item reveal reveal-delay-1">
+        <div class="stat-value" data-count="73" data-suffix="%">0%</div>
+        <div class="stat-label">reducao de esforco manual</div>
+        <div class="stat-bar"><div class="stat-bar-fill" data-width="73"></div></div>
+      </div>
+      <div class="stat-item reveal reveal-delay-2">
+        <div class="stat-value" data-count="40" data-suffix="%">0%</div>
+        <div class="stat-label">carregamento mais rapido</div>
+        <div class="stat-bar"><div class="stat-bar-fill" data-width="40"></div></div>
+      </div>
+      <div class="stat-item reveal reveal-delay-3">
+        <div class="stat-value" data-count="50" data-suffix="+">0+</div>
+        <div class="stat-label">usuarios atendidos</div>
+        <div class="stat-bar"><div class="stat-bar-fill" data-width="60"></div></div>
+      </div>
+      <div class="hero-links reveal reveal-delay-4">
+        <a href="#">GitHub</a> · <a href="#">LinkedIn</a> · <a href="#">Email</a><br>
+        Timon, MA — UTC-3
+      </div>
+    </div>
+  </div>
+
+  <hr class="rule">
+
+  <!-- ═══ PROJETOS FEATURED ═══ -->
+  <div class="section-header" id="projetos">
+    <h2>Projetos em Destaque</h2>
+    <a href="#">Ver todos ›</a>
+  </div>
+  <hr class="rule">
+
+  <div class="feat-grid">
+    <div class="feat-main reveal">
+      <span class="feat-badge">Meu orgulho</span>
+      <a href="#"><h3>Agente de IA Autonomo com Gemini</h3></a>
+      <div class="feat-byline">2026 · Python, Google Gemini API, Function Calling, CLI</div>
+      <p>Agente CLI em Python que recebe prompts em linguagem natural e executa tarefas sobre uma base de codigo local. Opera em ciclo continuo com sandbox de seguranca e 4 ferramentas integradas.</p>
+      <div class="feat-result">→ Agente funcional que corrige bugs e escreve codigo via linguagem natural</div>
+      <div class="chips">
+        <span class="chip">Python</span>
+        <span class="chip">Gemini API</span>
+        <span class="chip">Function Calling</span>
+        <span class="chip">CLI</span>
+      </div>
+    </div>
+    <div class="hero-divider"></div>
+    <div class="feat-side">
+      <a href="#" class="side-item reveal reveal-delay-1">
+        <span class="side-arrow">&#8599;</span>
+        <h4>Carbon.Agro Exchange Platform</h4>
+        <div class="side-meta">2026 · FastAPI, PostGIS, Docker</div>
+        <p>Plataforma de creditos de carbono com validacao geoespacial e matching engine FIFO.</p>
+      </a>
+      <a href="#" class="side-item reveal reveal-delay-2">
+        <span class="side-arrow">&#8599;</span>
+        <span class="feat-badge" style="margin-bottom:4px;">Esse foi massa de fazer</span>
+        <h4>Predicao de Cliques em Anuncios</h4>
+        <div class="side-meta">2025 · Scikit-learn, XGBoost · AUC 0.998</div>
+        <p>Pipeline ML completo com benchmarking de modelos.</p>
+      </a>
+      <a href="#" class="side-item reveal reveal-delay-3">
+        <span class="side-arrow">&#8599;</span>
+        <h4>Analise Criminal no Piaui</h4>
+        <div class="side-meta">2024 · Pandas, Jupyter, ETL</div>
+        <p>83% em Teresina. Pico 19h-21h. Pipeline ETL completo.</p>
+      </a>
+    </div>
+  </div>
+
+  <hr class="rule">
+
+  <!-- ═══ MAIS PROJETOS + ESTUDOS ═══ -->
+  <div class="section-header" id="estudos">
+    <h2>Mais Projetos & Estudos</h2>
+  </div>
+  <hr class="rule">
+
+  <div class="three-col">
+    <a href="#" class="col-art reveal">
+      <h4>Monitoramento IA no Piaui</h4>
+      <div class="meta">2026 · Streamlit, NLP, Plotly</div>
+      <p>Dashboard com coleta RSS em tempo real e analise de sentimento de noticias.</p>
+    </a>
+    <div class="col-div"></div>
+    <a href="#" class="col-art reveal reveal-delay-1">
+      <h4>Plataforma Sentinel-2</h4>
+      <div class="meta">Artigo publicado · ResearchGate</div>
+      <p>Plataforma open-source para analise multiespectral na agricultura familiar.</p>
+    </a>
+    <div class="col-div"></div>
+    <a href="#" class="col-art reveal reveal-delay-2">
+      <h4>Self-Attention do Zero</h4>
+      <div class="meta">Estudo · Python, Transformers</div>
+      <p>Implementacao do mecanismo central dos Transformers em Python puro.</p>
+    </a>
+  </div>
+
+  <hr class="rule-bold">
+
+  <!-- ═══ SKILLS ═══ -->
+  <div class="section-header" id="skills">
+    <h2>Habilidades</h2>
+  </div>
+  <hr class="rule">
+
+  <div class="skills-grid reveal">
+    <div class="skill-col">
+      <h4>Analise</h4>
+      <ul><li>Python</li><li>Pandas</li><li>NumPy</li><li>Scikit-learn</li><li>XGBoost</li><li>SHAP</li><li>Jupyter</li></ul>
+    </div>
+    <div class="skill-col">
+      <h4>BI</h4>
+      <ul><li>Power BI</li><li>DAX</li><li>Recharts</li><li>TanStack Table</li><li>KPIs</li><li>Storytelling</li></ul>
+    </div>
+    <div class="skill-col">
+      <h4>SQL</h4>
+      <ul><li>SQL Server (T-SQL)</li><li>PostgreSQL</li><li>MySQL</li><li>Prisma ORM</li><li>Redis</li></ul>
+    </div>
+    <div class="skill-col">
+      <h4>Infra</h4>
+      <ul><li>AWS (S3, Redshift)</li><li>Docker</li><li>Git</li><li>APIs REST</li><li>ETL</li></ul>
+    </div>
+    <div class="skill-col">
+      <h4>IA</h4>
+      <ul><li>Agentes de IA</li><li>LLMs</li><li>Gemini API</li><li>Selenium</li><li>Automacao</li></ul>
+    </div>
+  </div>
+
+  <hr class="rule-bold">
+
+  <!-- ═══ EXPERIENCIA ═══ -->
+  <div class="section-header" id="experiencia">
+    <h2>Experiencia</h2>
+  </div>
+  <hr class="rule">
+
+  <div class="exp-list">
+    <div class="exp-item reveal">
+      <div class="exp-period">Out 2025 → atual</div>
+      <div>
+        <h4>FADEX</h4>
+        <div class="exp-role">Assistente de TI / Analista de Dados</div>
+        <p>Dashboards em Next.js/TypeScript com Recharts e TanStack Table via Prisma ORM para <span class="exp-highlight">+50 usuarios</span>. Otimizacao de queries SQL com Redis — <span class="exp-highlight">-40% carregamento</span> Power BI.</p>
+      </div>
+    </div>
+    <div class="exp-item reveal reveal-delay-1">
+      <div class="exp-period">Mar 2024 → Out 2025</div>
+      <div>
+        <h4>FADEX</h4>
+        <div class="exp-role">Estagiario de BI e Automacao</div>
+        <p>Pipelines Python + Selenium — <span class="exp-highlight">-73% esforco manual</span>. DAX avancado no Power BI. Monitores automatizados — <span class="exp-highlight">-50% deteccao anomalias</span>.</p>
+      </div>
+    </div>
+    <div class="exp-item reveal reveal-delay-2">
+      <div class="exp-period">Jul 2021 → Jun 2022</div>
+      <div>
+        <h4>Justa Fama</h4>
+        <div class="exp-role">Estagiario de Producao</div>
+        <p>Apoio a engenheiros de producao. Registros administrativos com Microsoft Office.</p>
+      </div>
+    </div>
+  </div>
+
+  <hr class="rule">
+
+  <!-- ═══ FORMACAO + CERTS ═══ -->
+  <div class="section-header">
+    <h2>Formacao & Certificacoes</h2>
+  </div>
+  <hr class="rule">
+
+  <div style="padding:16px 0 8px;" class="reveal">
+    <div style="display:flex;align-items:baseline;gap:12px;">
+      <span style="font-family:Georgia,serif;font-size:17px;font-weight:700;">Eng. de Software</span>
+      <span style="font-size:12px;color:var(--gray-400);">iCEV · Fev 2023 → Dez 2026</span>
+    </div>
+  </div>
+
+  <div class="cert-grid reveal">
+    <div class="cert-item"><div class="cert-name">AWS Data Engineering</div><div class="cert-detail">Amazon · Set 2025</div></div>
+    <div class="cert-item"><div class="cert-name">AWS Cloud Foundations</div><div class="cert-detail">Amazon · Mai 2025</div></div>
+    <div class="cert-item"><div class="cert-name">DSA in Python</div><div class="cert-detail">Boot.dev · Jan 2026</div></div>
+    <div class="cert-item"><div class="cert-name">Functional Programming</div><div class="cert-detail">Boot.dev · Out 2025</div></div>
+    <div class="cert-item"><div class="cert-name">OOP in Python</div><div class="cert-detail">Boot.dev · Set 2025</div></div>
+    <div class="cert-item"><div class="cert-name">Learn Git</div><div class="cert-detail">Boot.dev · Ago 2025</div></div>
+    <div class="cert-item"><div class="cert-name">Learn Linux</div><div class="cert-detail">Boot.dev · Ago 2025</div></div>
+    <div class="cert-item"><div class="cert-name">Python</div><div class="cert-detail">Boot.dev · Jul 2025</div></div>
+    <div class="cert-item"><div class="cert-name">Dados + Power BI</div><div class="cert-detail">DNC · Abr 2025</div></div>
+    <div class="cert-item"><div class="cert-name">SQL Analise</div><div class="cert-detail">DNC · Abr 2025</div></div>
+    <div class="cert-item"><div class="cert-name">Analista BI</div><div class="cert-detail">DNC · Abr 2025</div></div>
+  </div>
+
+  <hr class="rule">
+
+  <div class="langs reveal">
+    <div><strong>Portugues</strong> <span>· Nativo</span></div>
+    <div><strong>Ingles</strong> <span>· Intermediario</span></div>
+    <div><strong>Espanhol</strong> <span>· Intermediario</span></div>
+  </div>
+
+  <hr class="rule" style="border-top: 3px double #1a1a1a;">
+
+  <!-- ═══ CTA ═══ -->
+  <div class="cta-bar reveal" id="contato">
+    <div>
+      <h3>Vamos trabalhar juntos?</h3>
+      <p>Freelance de analise de dados, dashboards, pipelines e agentes de IA.</p>
+    </div>
+    <a href="#" class="btn btn-accent">Entrar em contato</a>
+  </div>
+
+  <hr class="rule-bold">
+
+  <!-- Footer -->
+  <div class="footer">
+    <span>&copy; 2026 Vinicius Andrade</span>
+    <div style="display:flex;gap:16px;">
+      <a href="#">GitHub</a>
+      <a href="#">LinkedIn</a>
+      <a href="#">Email</a>
+      <a href="#">Upwork</a>
+    </div>
+  </div>
+
+  <p style="text-align:center;padding:16px 0;font-size:11px;color:#ddd;">
+    <a href="index.html" style="color:#999;">&larr; Voltar para demos</a>
+  </p>
+</div>
+
+<!-- ═══ SCRIPTS ═══ -->
+<script>
+// Intersection Observer for reveal animations
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+
+      // Count up animation for stats
+      const countEl = entry.target.querySelector('[data-count]');
+      if (countEl && !countEl.dataset.counted) {
+        countEl.dataset.counted = 'true';
+        const target = parseInt(countEl.dataset.count);
+        const suffix = countEl.dataset.suffix || '';
+        let current = 0;
+        const step = target / 40;
+        const timer = setInterval(() => {
+          current += step;
+          if (current >= target) {
+            current = target;
+            clearInterval(timer);
+          }
+          countEl.textContent = Math.round(current) + suffix;
+        }, 30);
+      }
+
+      // Animate stat bars
+      const bar = entry.target.querySelector('.stat-bar-fill');
+      if (bar) {
+        setTimeout(() => {
+          bar.style.width = bar.dataset.width + '%';
+        }, 200);
+      }
+    }
+  });
+}, { threshold: 0.15 });
+
+document.querySelectorAll('.reveal, .slide-left').forEach(el => observer.observe(el));
+
+// Also observe stat items specifically
+document.querySelectorAll('.stat-item').forEach(el => {
+  if (!el.classList.contains('reveal')) {
+    observer.observe(el);
+  }
+});
+</script>
+
+</body>
+</html>

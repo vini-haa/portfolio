@@ -1,0 +1,165 @@
+{
+  "metadata": {
+    "title": "Vinicius Andrade — Desenvolvedor Full Stack",
+    "description": "Portfólio de Vinicius Andrade. Desenvolvedor Full Stack com background em dados e BI. Next.js, TypeScript, Python, SQL Server."
+  },
+  "nav": {
+    "home": "Início",
+    "projects": "Projetos",
+    "studies": "Estudos",
+    "about": "Sobre",
+    "now": "Agora",
+    "uses": "Ferramentas",
+    "contact": "Contato"
+  },
+  "hero": {
+    "greeting": "Olá, sou",
+    "name": "Vinicius Andrade",
+    "role": "// Desenvolvedor Full Stack · Analista de Dados · Movido a café e SQL",
+    "description": "Construo sistemas do banco até a interface. Às vezes eles até funcionam de primeira.",
+    "cta_projects": "Ver projetos",
+    "cta_contact": "Entrar em contato"
+  },
+  "availability": {
+    "available": "Disponível para projetos",
+    "busy": "Ocupado no momento",
+    "consulting": "Disponível para consultoria"
+  },
+  "stats": {
+    "effort_label": "redução de esforço manual",
+    "loading_label": "carregamento mais rápido",
+    "users_label": "usuários atendidos",
+    "languages_label": "em produção"
+  },
+  "sections": {
+    "featured_projects": "Projetos em destaque",
+    "view_all_projects": "Ver todos os projetos",
+    "skills": "Habilidades",
+    "cta_title": "Vamos trabalhar juntos?",
+    "cta_description": "Precisa de um dashboard, uma automação ou uma aplicação web? Estou disponível pra freelance. Respondo rápido, entrego com documentação e o deploy não fica pra semana que vem.",
+    "cta_button": "Entrar em contato",
+    "cta_upwork": "Upwork",
+    "cta_99freelas": "99Freelas",
+    "cta_workana": "Workana"
+  },
+  "projects": {
+    "title": "Projetos",
+    "description": "Projetos que construí — do banco de dados até a interface, passando por dashboards e automações.",
+    "all": "Todos",
+    "view_project": "Ver projeto",
+    "most_viewed": "Meu orgulho",
+    "fun_project": "Esse foi massa de fazer",
+    "result": "Resultado",
+    "empty": "Nenhum projeto encontrado nesta categoria.",
+    "back": "Voltar para projetos",
+    "next_project": "Próximo projeto",
+    "demo": "Ver demo",
+    "source": "Código fonte",
+    "grid": "Grade",
+    "timeline": "Timeline",
+    "categories": {
+      "dashboard": "Dashboard",
+      "automation": "Automação",
+      "saas": "SaaS",
+      "study": "Estudo",
+      "tool": "Ferramenta",
+      "ai": "IA"
+    }
+  },
+  "skills": {
+    "categories": {
+      "backend": "Análise & Data",
+      "frontend": "Frontend",
+      "database": "Banco de Dados",
+      "infra": "Infra & DevOps",
+      "automation": "Automação",
+      "ai": "IA"
+    }
+  },
+  "studies": {
+    "title": "Estudos",
+    "description": "Artigos técnicos, análises e experimentos.",
+    "read_more": "Ler mais",
+    "back": "Voltar para estudos",
+    "min_read": "min de leitura",
+    "empty": "Nenhum estudo publicado ainda."
+  },
+  "about": {
+    "title": "Sobre mim",
+    "experience": "Experiência",
+    "certifications": "Certificações",
+    "education": "Formação",
+    "p1": "Sou desenvolvedor full stack na FADEX, onde cuido das aplicações do início ao fim: do banco de dados até a interface. Trabalho com Next.js, TypeScript, SQL Server e Prisma ORM no dia a dia, e uso Docker pra manter tudo rodando igual em dev e produção.",
+    "p2": "Antes de virar dev, passei quase dois anos trabalhando com dados e BI na mesma empresa. Construí dashboards em Power BI e em Next.js, automatizei pipelines com Python e Selenium, e trabalhei direto com as áreas de negócio pra transformar necessidades em métricas e KPIs. Essa bagagem me ajuda a pensar diferente — entendo o que o usuário precisa ver e como o dado chega até lá.",
+    "p3": "Alguns números desse caminho: reduzi em 40% o tempo de carregamento de relatórios com cache em Redis, construí dashboards usados por +50 pessoas, cortei 73% do esforço manual de ingestão de dados e criei monitores que detectam anomalias 50% mais rápido.",
+    "p4": "Também estou disponível pra projetos freelance — dashboards, pipelines de dados, automações e aplicações web. Respondo rápido e entrego com documentação. Mas se for pra debugar CSS às 3 da manhã, o café vai por sua conta.",
+    "languages": "Idiomas",
+    "platforms": "Plataformas freelance",
+    "location": "Brasil"
+  },
+  "now": {
+    "title": "Agora",
+    "description": "O que estou fazendo neste momento.",
+    "updated": "Última atualização",
+    "fallback": "Em breve."
+  },
+  "uses": {
+    "title": "Ferramentas",
+    "description": "Ferramentas e tecnologias que uso no dia a dia.",
+    "editor": "Editor",
+    "editor_items": {
+      "vscode": { "name": "VS Code", "description": "Editor principal com tema Catppuccin Mocha" },
+      "cursor": { "name": "Cursor", "description": "IDE com IA integrada para pair programming" },
+      "neovim": { "name": "Neovim", "description": "Para edições rápidas no terminal" }
+    },
+    "terminal": "Terminal",
+    "terminal_items": {
+      "wt": { "name": "Windows Terminal", "description": "Terminal principal com Oh My Posh" },
+      "zsh": { "name": "Zsh", "description": "Shell com plugins via zinit" },
+      "tmux": { "name": "tmux", "description": "Multiplexador de sessões" }
+    },
+    "stack": "Stack principal",
+    "stack_items": {
+      "python": { "name": "Python", "description": "Pipelines, automações, machine learning" },
+      "sql": { "name": "SQL Server (T-SQL)", "description": "Queries otimizadas, ETL" },
+      "powerbi": { "name": "Power BI", "description": "Dashboards, DAX, storytelling com dados" },
+      "typescript": { "name": "TypeScript", "description": "Frontend e APIs Node.js" },
+      "nextjs": { "name": "Next.js", "description": "Framework web principal" },
+      "supabase": { "name": "Supabase", "description": "Backend as a Service com PostgreSQL" }
+    },
+    "extensions": "Extensões VS Code",
+    "extensions_items": {
+      "copilot": { "name": "GitHub Copilot", "description": "Assistente de código com IA" },
+      "prettier": { "name": "Prettier", "description": "Formatação automática" },
+      "eslint": { "name": "ESLint", "description": "Linting para TypeScript" },
+      "gitlens": { "name": "GitLens", "description": "Git avançado integrado" }
+    },
+    "hardware": "Hardware",
+    "hardware_items": {
+      "notebook": { "name": "Notebook", "description": "Setup principal de desenvolvimento" },
+      "monitor": { "name": "Monitor externo", "description": "Tela secundária para produtividade" },
+      "headphone": { "name": "Headset", "description": "Para foco e reuniões" }
+    }
+  },
+  "contact": {
+    "title": "Contato",
+    "description": "Envie uma mensagem e respondo em menos de 24h.",
+    "name": "Nome",
+    "email": "E-mail",
+    "message": "Mensagem",
+    "send": "Enviar mensagem",
+    "sending": "Enviando...",
+    "success": "Mensagem enviada com sucesso!",
+    "error": "Erro ao enviar. Tente novamente.",
+    "timezone": "Brasil",
+    "response_time": "Tempo de resposta",
+    "or_find_me": "Ou me encontre em",
+    "name_required": "Nome é obrigatório",
+    "email_required": "E-mail é obrigatório",
+    "email_invalid": "E-mail inválido",
+    "message_required": "Mensagem é obrigatória"
+  },
+  "footer": {
+    "rights": "Todos os direitos reservados."
+  }
+}

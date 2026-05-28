@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vinicius Andrade — Living Editorial (Final)</title>
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, 'Segoe UI', system-ui, sans-serif;
+      color: #1a1a1a; background: #fff; line-height: 1.55;
+      -webkit-font-smoothing: antialiased; overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    :root {
+      --accent: #6366f1; --accent-light: #818cf8;
+      --accent-glow: rgba(99,102,241,.08); --accent-border: rgba(99,102,241,.25);
+      --g100: #f7f7f8; --g200: #e5e5e7; --g400: #9ca3af; --g600: #555;
+    }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+    .rule { border: none; border-top: 1px solid var(--g200); margin: 0; }
+    .rule-bold { border-top: 2px solid #1a1a1a; }
+
+    /* ── Animations ── */
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s, transform .6s; }
+    .reveal.vis { opacity: 1; transform: translateY(0); }
+    .reveal-d1 { transition-delay: .1s; } .reveal-d2 { transition-delay: .2s; }
+    .reveal-d3 { transition-delay: .3s; } .reveal-d4 { transition-delay: .4s; }
+    .slide-l { opacity: 0; transform: translateX(-25px); transition: opacity .7s, transform .7s; }
+    .slide-l.vis { opacity: 1; transform: translateX(0); }
+
+    /* ── Topbar ── */
+    .topbar { display: flex; align-items: center; justify-content: space-between; padding: 10px 0; font-size: 12px; color: var(--g400); }
+    .topbar a { color: var(--g600); transition: color .2s; }
+    .topbar a:hover { color: var(--accent); }
+
+    /* ── Masthead ── */
+    .masthead { text-align: center; padding: 20px 0 14px; }
+    .masthead h1 { font-family: Georgia, serif; font-size: 48px; font-weight: 700; letter-spacing: .5px; }
+    .masthead p { font-size: 13px; color: var(--accent); letter-spacing: 3px; text-transform: uppercase; font-weight: 500; margin-top: 6px; }
+
+    /* ── Nav with scroll spy ── */
+    .nav-strip { display: flex; align-items: center; justify-content: center; gap: 28px; padding: 11px 0; font-size: 13px; font-weight: 500; position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,.92); backdrop-filter: blur(8px); }
+    .nav-strip a { color: #444; transition: color .2s; position: relative; }
+    .nav-strip a.active { color: var(--accent); }
+    .nav-strip a::after { content: ''; position: absolute; bottom: -4px; left: 0; right: 0; height: 2px; background: var(--accent); transform: scaleX(0); transition: transform .25s; }
+    .nav-strip a:hover::after, .nav-strip a.active::after { transform: scaleX(1); }
+    .lang-toggle { margin-left: auto; font-size: 11px; color: var(--g400); border: 1px solid var(--g200); padding: 3px 10px; border-radius: 3px; }
+
+    /* ── Avail ── */
+    .avail { display: flex; align-items: center; gap: 8px; padding: 10px 0; font-size: 13px; color: var(--g600); }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 8px rgba(34,197,94,.5); animation: glow 2s ease-in-out infinite; }
+    @keyframes glow { 0%,100% { box-shadow: 0 0 4px rgba(34,197,94,.3); } 50% { box-shadow: 0 0 14px rgba(34,197,94,.6); } }
+
+    /* ── Hero ── */
+    .hero { display: grid; grid-template-columns: 1.6fr 1px 1fr; gap: 0; padding: 28px 0 24px; }
+    .h-div { background: var(--g200); }
+    .h-left { padding-right: 32px; }
+    .h-left h2 { font-family: Georgia, serif; font-size: 42px; font-weight: 700; line-height: 1.08; letter-spacing: -.5px; min-height: 1.08em; }
+    .typing-cursor { display: inline-block; width: 2px; height: .9em; background: var(--accent); margin-left: 2px; animation: blink 1s step-end infinite; vertical-align: text-bottom; }
+    @keyframes blink { 50% { opacity: 0; } }
+    .h-left .desc { font-size: 16px; color: var(--g600); line-height: 1.65; margin: 14px 0; }
+    .h-stack { font-size: 12px; color: var(--g400); margin-bottom: 20px; letter-spacing: .5px; }
+    .h-stack span { color: var(--accent); font-weight: 600; }
+    .ctas { display: flex; gap: 10px; }
+    .btn { padding: 10px 24px; font-size: 13px; font-weight: 600; border-radius: 4px; border: none; cursor: pointer; transition: all .2s; }
+    .btn-a { background: var(--accent); color: #fff; }
+    .btn-a:hover { background: var(--accent-light); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(99,102,241,.25); }
+    .btn-g { background: transparent; border: 1px solid var(--g200); color: #333; }
+    .btn-g:hover { border-color: var(--accent-border); color: var(--accent); }
+
+    /* Stats */
+    .h-right { padding-left: 32px; }
+    .st { margin-bottom: 22px; }
+    .st-val { font-family: Georgia, serif; font-size: 48px; font-weight: 700; line-height: 1; background: linear-gradient(135deg, var(--accent), var(--accent-light)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .st-lbl { font-size: 13px; color: var(--g400); margin-top: 4px; }
+    .st-bar { height: 3px; background: var(--g100); border-radius: 2px; margin-top: 6px; overflow: hidden; }
+    .st-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent-light)); border-radius: 2px; width: 0; transition: width 1.2s ease; }
+    .h-links { font-size: 13px; color: var(--g400); line-height: 2; border-top: 1px solid var(--g200); padding-top: 14px; margin-top: 8px; }
+    .h-links a { color: var(--g600); transition: color .2s; }
+    .h-links a:hover { color: var(--accent); }
+
+    /* ── Section header ── */
+    .sh { display: flex; align-items: baseline; justify-content: space-between; padding: 18px 0 10px; }
+    .sh h2 { font-family: Georgia, serif; font-size: 18px; font-weight: 700; }
+    .sh a { font-size: 12px; color: var(--accent); }
+
+    /* ── Carousel featured ── */
+    .carousel { padding: 20px 0; }
+    .car-grid { display: grid; grid-template-columns: 1.6fr 1px 1fr; gap: 0; }
+    .car-main { padding-right: 28px; min-height: 260px; position: relative; }
+    .car-slide { position: absolute; top: 0; left: 0; right: 28px; opacity: 0; transform: translateY(10px); transition: opacity .4s, transform .4s; pointer-events: none; }
+    .car-slide.active { opacity: 1; transform: translateY(0); pointer-events: all; position: relative; right: 0; }
+    .badge { display: inline-block; font-size: 10px; text-transform: uppercase; letter-spacing: .8px; padding: 3px 10px; color: var(--accent); border: 1px solid var(--accent-border); border-radius: 2px; margin-bottom: 8px; position: relative; overflow: hidden; }
+    .badge::before { content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%; background: linear-gradient(90deg, transparent, rgba(99,102,241,.15), transparent); animation: shimmer 3s infinite; }
+    @keyframes shimmer { 0% { left: -100%; } 100% { left: 200%; } }
+    .car-slide h3 { font-family: Georgia, serif; font-size: 28px; font-weight: 700; line-height: 1.15; margin-bottom: 6px; }
+    .car-byline { font-size: 12px; color: var(--g400); margin-bottom: 10px; }
+    .car-slide p { font-size: 15px; color: var(--g600); line-height: 1.6; margin-bottom: 10px; }
+    .car-result { font-size: 13px; color: var(--accent); font-weight: 500; padding: 8px 12px; background: var(--accent-glow); border-left: 3px solid var(--accent); margin-bottom: 14px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip { font-size: 11px; padding: 3px 10px; background: var(--g100); border: 1px solid var(--g200); color: var(--g600); border-radius: 3px; transition: all .2s; }
+    .chip:hover { border-color: var(--accent-border); color: var(--accent); }
+
+    /* Carousel side */
+    .car-side { padding-left: 28px; }
+    .car-item { display: block; padding: 14px 8px; border-bottom: 1px solid var(--g200); transition: background .2s; cursor: pointer; }
+    .car-item:last-child { border-bottom: none; }
+    .car-item:hover, .car-item.active { background: var(--accent-glow); }
+    .car-item h4 { font-family: Georgia, serif; font-size: 15px; font-weight: 700; line-height: 1.25; margin-bottom: 2px; transition: color .2s; }
+    .car-item:hover h4, .car-item.active h4 { color: var(--accent); }
+    .car-item .meta { font-size: 11px; color: var(--g400); }
+    .car-arrow { float: right; color: var(--g200); transition: all .25s; }
+    .car-item:hover .car-arrow { color: var(--accent); transform: translate(3px,-3px); }
+
+    /* Carousel controls */
+    .car-controls { display: flex; align-items: center; gap: 8px; padding-top: 12px; border-top: 1px solid var(--g200); margin-top: 12px; }
+    .car-btn { background: none; border: 1px solid var(--g200); width: 28px; height: 28px; border-radius: 3px; cursor: pointer; display: flex; align-items: center; justify-content: center; color: var(--g400); transition: all .2s; }
+    .car-btn:hover { border-color: var(--accent-border); color: var(--accent); }
+    .car-counter { font-size: 11px; color: var(--g400); }
+    .car-progress { flex: 1; height: 2px; background: var(--g200); border-radius: 1px; overflow: hidden; margin-left: 8px; }
+    .car-progress-fill { height: 100%; background: var(--accent); width: 0; }
+
+    /* ── 3-col ── */
+    .three-col { display: grid; grid-template-columns: 1fr 1px 1fr 1px 1fr; gap: 0; padding: 20px 0; }
+    .col-d { background: var(--g200); }
+    .col { padding: 0 20px; transition: background .2s; }
+    .col:first-child { padding-left: 0; } .col:last-child { padding-right: 0; }
+    .col:hover { background: var(--accent-glow); }
+    .col h4 { font-family: Georgia, serif; font-size: 16px; font-weight: 700; line-height: 1.25; margin-bottom: 4px; transition: color .2s; }
+    .col:hover h4 { color: var(--accent); }
+    .col .meta { font-size: 11px; color: var(--g400); margin-bottom: 6px; }
+    .col p { font-size: 13px; color: var(--g600); line-height: 1.5; }
+
+    /* ── Skills ── */
+    .sk-grid { display: grid; grid-template-columns: repeat(5,1fr); gap: 28px; padding: 16px 0 28px; }
+    .sk-col h4 { font-size: 10px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--accent); margin-bottom: 10px; font-weight: 700; }
+    .sk-col ul { list-style: none; font-size: 13px; color: #444; line-height: 2.2; }
+    .sk-col li { transition: all .2s; cursor: default; }
+    .sk-col li:hover { color: var(--accent); padding-left: 6px; }
+
+    /* ── Experience ── */
+    .exp { display: grid; grid-template-columns: 140px 1fr; gap: 24px; padding: 18px 0; border-bottom: 1px solid var(--g200); }
+    .exp:last-child { border-bottom: none; }
+    .exp-p { font-size: 12px; color: var(--g400); padding-top: 4px; }
+    .exp h4 { font-family: Georgia, serif; font-size: 17px; font-weight: 700; margin-bottom: 2px; }
+    .exp-r { font-size: 13px; color: var(--accent); font-weight: 500; margin-bottom: 6px; }
+    .exp p { font-size: 13px; color: var(--g600); line-height: 1.6; }
+    .hl { display: inline; background: var(--accent-glow); padding: 1px 6px; border-radius: 2px; font-weight: 600; color: var(--accent); }
+
+    /* ── Certs ── */
+    .cert-g { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; padding: 16px 0; }
+    .cert { padding: 12px 16px; border: 1px solid var(--g200); border-radius: 4px; transition: all .2s; }
+    .cert:hover { border-color: var(--accent-border); background: var(--accent-glow); }
+    .cert b { font-size: 13px; display: block; }
+    .cert small { font-size: 11px; color: var(--g400); }
+
+    .langs { display: flex; gap: 28px; padding: 16px 0; font-size: 14px; }
+    .cta-bar { display: flex; align-items: center; justify-content: space-between; padding: 32px 0; }
+    .cta-bar h3 { font-family: Georgia, serif; font-size: 24px; }
+    .cta-bar p { font-size: 14px; color: var(--g600); margin-top: 2px; }
+    .footer { padding: 24px 0; font-size: 12px; color: var(--g400); display: flex; justify-content: space-between; }
+    .footer a { color: var(--g600); transition: color .2s; }
+    .footer a:hover { color: var(--accent); }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <!-- Topbar -->
+  <div class="topbar reveal"><span id="dateStr"></span><div style="display:flex;gap:16px;"><a href="#">GitHub</a><a href="#">LinkedIn</a><a href="#">vhandrade.a@outlook.com</a></div></div>
+  <hr class="rule">
+
+  <!-- Masthead -->
+  <div class="masthead reveal"><h1>Vinicius Andrade</h1><p>Analista de Dados · Engenheiro de BI · Desenvolvedor AI-native</p></div>
+  <hr class="rule-bold">
+
+  <!-- Nav (sticky + scroll spy) -->
+  <nav class="nav-strip" id="nav">
+    <a href="#hero" data-section="hero">Inicio</a>
+    <a href="#projetos" data-section="projetos">Projetos</a>
+    <a href="#estudos" data-section="estudos">Estudos</a>
+    <a href="#skills" data-section="skills">Habilidades</a>
+    <a href="#experiencia" data-section="experiencia">Experiencia</a>
+    <a href="#contato" data-section="contato">Contato</a>
+    <span class="lang-toggle">PT / EN</span>
+  </nav>
+  <hr class="rule">
+
+  <!-- Avail -->
+  <div class="avail reveal"><span class="dot"></span> Disponivel para projetos &nbsp;·&nbsp; Timon, MA — UTC-3</div>
+  <hr class="rule-bold">
+
+  <!-- ═══ HERO ═══ -->
+  <section class="hero" id="hero">
+    <div class="h-left slide-l">
+      <h2 id="typingTarget"></h2>
+      <p class="desc">Especialista em dashboards, pipelines Python e agentes de IA aplicados a negocios reais. Certificado AWS em Data Engineering. Na FADEX, construo ferramentas para +50 usuarios internos.</p>
+      <div class="h-stack"><span>Python</span> · <span>SQL Server</span> · <span>Power BI</span> · <span>Next.js</span> · <span>AWS</span></div>
+      <div class="ctas"><a href="#projetos" class="btn btn-a">Ver projetos</a><a href="#contato" class="btn btn-g">Entrar em contato</a></div>
+    </div>
+    <div class="h-div"></div>
+    <div class="h-right">
+      <div class="st reveal reveal-d1"><div class="st-val" data-count="73" data-suffix="%">0%</div><div class="st-lbl">reducao de esforco manual</div><div class="st-bar"><div class="st-fill" data-width="73"></div></div></div>
+      <div class="st reveal reveal-d2"><div class="st-val" data-count="40" data-suffix="%">0%</div><div class="st-lbl">carregamento mais rapido</div><div class="st-bar"><div class="st-fill" data-width="40"></div></div></div>
+      <div class="st reveal reveal-d3"><div class="st-val" data-count="50" data-suffix="+">0+</div><div class="st-lbl">usuarios atendidos</div><div class="st-bar"><div class="st-fill" data-width="60"></div></div></div>
+      <div class="h-links reveal reveal-d4"><a href="#">GitHub</a> · <a href="#">LinkedIn</a> · <a href="#">Email</a><br>Timon, MA — UTC-3</div>
+    </div>
+  </section>
+  <hr class="rule">
+
+  <!-- ═══ PROJETOS CAROUSEL ═══ -->
+  <div class="sh" id="projetos"><h2>Projetos em Destaque</h2><a href="#">Ver todos ›</a></div>
+  <hr class="rule">
+
+  <div class="carousel reveal" id="carouselSection">
+    <div class="car-grid">
+      <div class="car-main" id="carMain">
+        <!-- Slide 0 -->
+        <div class="car-slide active" data-i="0">
+          <span class="badge">Meu orgulho</span>
+          <h3>Agente de IA Autonomo com Gemini</h3>
+          <div class="car-byline">2026 · Python, Google Gemini API, Function Calling</div>
+          <p>Agente CLI que recebe prompts em linguagem natural e executa tarefas sobre uma base de codigo local com sandbox de seguranca.</p>
+          <div class="car-result">→ Agente funcional que corrige bugs via linguagem natural</div>
+          <div class="chips"><span class="chip">Python</span><span class="chip">Gemini API</span><span class="chip">Function Calling</span><span class="chip">CLI</span></div>
+        </div>
+        <!-- Slide 1 -->
+        <div class="car-slide" data-i="1">
+          <h3>Carbon.Agro Exchange Platform</h3>
+          <div class="car-byline">2026 · FastAPI, PostGIS, Streamlit, Docker</div>
+          <p>Plataforma B2B para tokenizacao e negociacao de creditos de carbono com validacao geoespacial automatizada e matching engine FIFO.</p>
+          <div class="car-result">→ Validacao geoespacial + dashboard RBAC completo</div>
+          <div class="chips"><span class="chip">FastAPI</span><span class="chip">PostGIS</span><span class="chip">Streamlit</span><span class="chip">Docker</span><span class="chip">SQLAlchemy</span></div>
+        </div>
+        <!-- Slide 2 -->
+        <div class="car-slide" data-i="2">
+          <span class="badge">Esse foi massa de fazer</span>
+          <h3>Predicao de Cliques em Anuncios</h3>
+          <div class="car-byline">2025 · Scikit-learn, Pandas, XGBoost</div>
+          <p>Pipeline completo de Machine Learning para prever cliques em anuncios online, da preparacao de dados ao benchmarking.</p>
+          <div class="car-result">→ AUC de 0.998 com Regressao Logistica otimizada</div>
+          <div class="chips"><span class="chip">Scikit-learn</span><span class="chip">Pandas</span><span class="chip">XGBoost</span><span class="chip">NumPy</span></div>
+        </div>
+        <!-- Slide 3 -->
+        <div class="car-slide" data-i="3">
+          <h3>Analise Criminal no Piaui</h3>
+          <div class="car-byline">2024 · Pandas, Jupyter, Matplotlib, ETL</div>
+          <p>EDA sobre ocorrencias criminais no Piaui em 2024 com pipeline ETL completo. 83% das ocorrencias concentradas em Teresina.</p>
+          <div class="car-result">→ Pipeline ETL + insights acionaveis para seguranca publica</div>
+          <div class="chips"><span class="chip">Pandas</span><span class="chip">Jupyter</span><span class="chip">Matplotlib</span><span class="chip">ETL</span></div>
+        </div>
+        <!-- Slide 4 -->
+        <div class="car-slide" data-i="4">
+          <h3>Monitoramento IA no Piaui</h3>
+          <div class="car-byline">2026 · Streamlit, Plotly, NLP, RSS</div>
+          <p>Dashboard interativo que monitora cobertura da midia sobre IA no Piaui com coleta RSS em tempo real e analise de sentimento.</p>
+          <div class="car-result">→ Dashboard funcional com analise de sentimento em tempo real</div>
+          <div class="chips"><span class="chip">Streamlit</span><span class="chip">Plotly</span><span class="chip">NLP</span><span class="chip">RSS</span></div>
+        </div>
+      </div>
+
+      <div class="h-div"></div>
+
+      <!-- Side list -->
+      <div class="car-side" id="carSide">
+        <div class="car-item active" data-i="0"><span class="car-arrow">&#8599;</span><h4>Agente de IA com Gemini</h4><div class="meta">2026 · Python, Gemini API</div></div>
+        <div class="car-item" data-i="1"><span class="car-arrow">&#8599;</span><h4>Carbon.Agro Exchange</h4><div class="meta">2026 · FastAPI, PostGIS</div></div>
+        <div class="car-item" data-i="2"><span class="car-arrow">&#8599;</span><h4>Predicao de Cliques (ML)</h4><div class="meta">2025 · Scikit-learn</div></div>
+        <div class="car-item" data-i="3"><span class="car-arrow">&#8599;</span><h4>Analise Criminal Piaui</h4><div class="meta">2024 · Pandas, ETL</div></div>
+        <div class="car-item" data-i="4"><span class="car-arrow">&#8599;</span><h4>Monitoramento IA Piaui</h4><div class="meta">2026 · Streamlit, NLP</div></div>
+
+        <div class="car-controls">
+          <button class="car-btn" id="prevBtn">&#8249;</button>
+          <button class="car-btn" id="nextBtn">&#8250;</button>
+          <span class="car-counter"><span id="carCurrent">1</span> / 5</span>
+          <div class="car-progress"><div class="car-progress-fill" id="carProgress"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="rule">
+
+  <!-- ═══ MAIS PROJETOS ═══ -->
+  <div class="sh" id="estudos"><h2>Estudos & Publicacoes</h2></div>
+  <hr class="rule">
+
+  <div class="three-col">
+    <a href="#" class="col reveal"><h4>Plataforma Sentinel-2</h4><div class="meta">Artigo publicado · ResearchGate</div><p>Plataforma open-source para analise multiespectral na agricultura familiar.</p></a>
+    <div class="col-d"></div>
+    <a href="#" class="col reveal reveal-d1"><h4>Self-Attention do Zero</h4><div class="meta">Estudo · Python, Transformers</div><p>Implementacao do mecanismo central dos Transformers em Python puro.</p></a>
+    <div class="col-d"></div>
+    <a href="#" class="col reveal reveal-d2"><h4>Mais estudos em breve</h4><div class="meta">Artigos e experimentos</div><p>Novos estudos sobre ML, agentes de IA e analise de dados serao publicados aqui.</p></a>
+  </div>
+
+  <hr class="rule-bold">
+
+  <!-- ═══ SKILLS ═══ -->
+  <div class="sh" id="skills"><h2>Habilidades</h2></div>
+  <hr class="rule">
+  <div class="sk-grid reveal">
+    <div class="sk-col"><h4>Analise</h4><ul><li>Python</li><li>Pandas</li><li>NumPy</li><li>Scikit-learn</li><li>XGBoost</li><li>SHAP</li><li>Jupyter</li><li>Testes A/B</li><li>Segmentacoes</li></ul></div>
+    <div class="sk-col"><h4>BI</h4><ul><li>Power BI</li><li>DAX</li><li>Recharts</li><li>TanStack Table</li><li>KPIs</li><li>Storytelling</li></ul></div>
+    <div class="sk-col"><h4>SQL</h4><ul><li>SQL Server (T-SQL)</li><li>PostgreSQL</li><li>MySQL</li><li>Prisma ORM</li><li>Redis</li><li>Modelagem Dimensional</li></ul></div>
+    <div class="sk-col"><h4>Infra</h4><ul><li>AWS (S3, Redshift)</li><li>Docker</li><li>Git</li><li>APIs REST</li><li>ETL</li></ul></div>
+    <div class="sk-col"><h4>IA</h4><ul><li>Agentes de IA</li><li>LLMs</li><li>Gemini API</li><li>Selenium</li><li>Automacao</li></ul></div>
+  </div>
+
+  <hr class="rule-bold">
+
+  <!-- ═══ EXPERIENCIA ═══ -->
+  <div class="sh" id="experiencia"><h2>Experiencia</h2></div>
+  <hr class="rule">
+  <div style="padding:16px 0;">
+    <div class="exp reveal">
+      <div class="exp-p">Out 2025 → atual<br><small>Tempo integral · 6 meses</small></div>
+      <div>
+        <h4>FADEX</h4>
+        <div class="exp-r">Assistente de TI</div>
+        <p style="font-size:12px;color:var(--g400);margin-bottom:8px;">Teresina, PI · No local</p>
+        <p>Desenvolvimento de dashboards analiticos em Next.js e TypeScript com Recharts e TanStack Table, integrados ao SQL Server via Prisma ORM, entregando metricas operacionais em tempo real para <span class="hl">+50 usuarios internos</span>. Construcao de interfaces responsivas com Tailwind CSS e shadcn/ui, aplicando principios de data storytelling.</p>
+        <ul style="font-size:13px;color:var(--g600);line-height:1.7;margin:8px 0 8px 16px;">
+          <li>Otimizacao de consultas SQL com <span class="hl">reducao de 40%</span> no tempo de carregamento de relatorios Power BI, implementando estrategias de cache com Redis.</li>
+          <li>Traducao de requisitos de negocio em esquemas de dados e KPIs para relatorios financeiros.</li>
+          <li>Colaboracao direta com stakeholders para definicao de metricas estrategicas.</li>
+          <li>Documentacao tecnica e implementacao de boas praticas em data visualization.</li>
+        </ul>
+        <div class="chips"><span class="chip">Python</span><span class="chip">SQL Server (T-SQL)</span><span class="chip">PostgreSQL</span><span class="chip">Prisma ORM</span><span class="chip">Redis</span><span class="chip">Power BI</span><span class="chip">DAX</span><span class="chip">TypeScript</span><span class="chip">Next.js</span><span class="chip">Recharts</span><span class="chip">TanStack Table</span><span class="chip">Tailwind CSS</span><span class="chip">shadcn/ui</span><span class="chip">Docker</span></div>
+      </div>
+    </div>
+    <div class="exp reveal reveal-d1">
+      <div class="exp-p">Mar 2024 → Out 2025<br><small>Estagio · 1 ano 8 meses</small></div>
+      <div>
+        <h4>FADEX</h4>
+        <div class="exp-r">Estagiario de TI</div>
+        <p style="font-size:12px;color:var(--g400);margin-bottom:8px;">Teresina, PI · No local</p>
+        <p>Atuacao em Business Intelligence e automacao de processos com foco em analise de dados.</p>
+        <ul style="font-size:13px;color:var(--g600);line-height:1.7;margin:8px 0 8px 16px;">
+          <li>Construcao de pipelines de dados com Python (Pandas) e Selenium, <span class="hl">reduzindo esforco manual em 73%</span>.</li>
+          <li>Implementacao de metricas avancadas em DAX no Power BI, elevando maturidade analitica da equipe.</li>
+          <li>Criacao de monitores automatizados que <span class="hl">reduziram tempo de deteccao de anomalias em 50%</span>.</li>
+          <li>Desenvolvimento de dashboards analiticos para tomada de decisoes estrategicas.</li>
+          <li>Participacao em reunioes com areas de negocio para traduzir objetivos em analises acionaveis.</li>
+        </ul>
+        <div class="chips"><span class="chip">Python</span><span class="chip">Pandas</span><span class="chip">Selenium</span><span class="chip">Power BI</span><span class="chip">DAX</span><span class="chip">SQL Server</span><span class="chip">Power Automate</span></div>
+      </div>
+    </div>
+    <div class="exp reveal reveal-d2">
+      <div class="exp-p">Jul 2021 → Jun 2022<br><small>Estagio · 1 ano</small></div>
+      <div>
+        <h4>Justa Fama Industria e Comercio de Roupas</h4>
+        <div class="exp-r">Estagiario</div>
+        <p style="font-size:12px;color:var(--g400);margin-bottom:8px;">Timon, MA · No local</p>
+        <p>Acompanhei engenheiros de producao na identificacao de ineficiencias nos processos de fabricacao, contribuindo para otimizacao da escala produtiva. Implementei e gerenciei registros administrativos utilizando Microsoft Office, resultando em controle de producao mais eficiente e facilitando o acesso a informacoes estrategicas para a tomada de decisoes gerenciais.</p>
+        <div class="chips" style="margin-top:8px;"><span class="chip">Microsoft Office</span><span class="chip">Excel</span><span class="chip">Comunicacao</span></div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="rule">
+  <div class="sh"><h2>Formacao & Certificacoes</h2></div>
+  <hr class="rule">
+  <div style="padding:16px 0 8px;" class="reveal"><div style="display:flex;align-items:baseline;gap:12px;"><span style="font-family:Georgia,serif;font-size:17px;font-weight:700;">Eng. de Software</span><span style="font-size:12px;color:var(--g400);">iCEV · Fev 2023 → Dez 2026</span></div></div>
+  <div class="cert-g reveal">
+    <div class="cert"><b>AWS Data Engineering</b><small>Amazon · Set 2025</small></div>
+    <div class="cert"><b>AWS Cloud Foundations</b><small>Amazon · Mai 2025</small></div>
+    <div class="cert"><b>ML e Analise de Dados</b><small>ASIMOV</small></div>
+    <div class="cert"><b>DSA in Python</b><small>Boot.dev · Jan 2026</small></div>
+    <div class="cert"><b>Functional Programming</b><small>Boot.dev · Out 2025</small></div>
+    <div class="cert"><b>OOP in Python</b><small>Boot.dev · Set 2025</small></div>
+    <div class="cert"><b>Learn Git</b><small>Boot.dev · Ago 2025</small></div>
+    <div class="cert"><b>Learn Linux</b><small>Boot.dev · Ago 2025</small></div>
+    <div class="cert"><b>Python</b><small>Boot.dev · Jul 2025</small></div>
+    <div class="cert"><b>Dados + Power BI</b><small>DNC · Abr 2025</small></div>
+    <div class="cert"><b>SQL Analise</b><small>DNC · Abr 2025</small></div>
+    <div class="cert"><b>Analista BI</b><small>DNC · Abr 2025</small></div>
+  </div>
+  <hr class="rule">
+  <div class="langs reveal"><div><strong>Portugues</strong> <span style="color:var(--g400);">· Nativo</span></div><div><strong>Ingles</strong> <span style="color:var(--g400);">· Intermediario</span></div><div><strong>Espanhol</strong> <span style="color:var(--g400);">· Intermediario</span></div></div>
+
+  <hr class="rule" style="border-top:3px double #1a1a1a;">
+
+  <!-- ═══ CTA ═══ -->
+  <div class="cta-bar reveal" id="contato"><div><h3>Vamos trabalhar juntos?</h3><p>Freelance de analise de dados, dashboards, pipelines e agentes de IA.</p></div><a href="#" class="btn btn-a">Entrar em contato</a></div>
+  <hr class="rule-bold">
+
+  <div class="footer"><span>&copy; 2026 Vinicius Andrade</span><div style="display:flex;gap:16px;"><a href="#">GitHub</a><a href="#">LinkedIn</a><a href="#">Email</a><a href="#">Upwork</a></div></div>
+</div>
+
+<script>
+// ═══ Dynamic date ═══
+const days = ['Domingo','Segunda','Terca','Quarta','Quinta','Sexta','Sabado'];
+const months = ['Janeiro','Fevereiro','Marco','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+const d = new Date();
+document.getElementById('dateStr').textContent = `${days[d.getDay()]}, ${d.getDate()} de ${months[d.getMonth()]} de ${d.getFullYear()}`;
+
+// ═══ Typing effect ═══
+const typingText = 'Transformo dados operacionais em decisoes.';
+const target = document.getElementById('typingTarget');
+let charIndex = 0;
+function typeChar() {
+  if (charIndex <= typingText.length) {
+    target.innerHTML = typingText.slice(0, charIndex) + '<span class="typing-cursor"></span>';
+    charIndex++;
+    setTimeout(typeChar, 45);
+  } else {
+    // Remove cursor after 2s
+    setTimeout(() => { target.innerHTML = typingText; }, 2000);
+  }
+}
+setTimeout(typeChar, 600);
+
+// ═══ Reveal on scroll ═══
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('vis');
+      // CountUp
+      const cv = e.target.querySelector('[data-count]');
+      if (cv && !cv.dataset.done) {
+        cv.dataset.done = '1';
+        const t = +cv.dataset.count, s = cv.dataset.suffix || '';
+        let c = 0; const step = t / 40;
+        const timer = setInterval(() => { c += step; if (c >= t) { c = t; clearInterval(timer); } cv.textContent = Math.round(c) + s; }, 30);
+      }
+      // Stat bar
+      const bar = e.target.querySelector('.st-fill');
+      if (bar) setTimeout(() => { bar.style.width = bar.dataset.width + '%'; }, 200);
+    }
+  });
+}, { threshold: 0.15 });
+document.querySelectorAll('.reveal,.slide-l,.st').forEach(el => obs.observe(el));
+
+// ═══ Scroll spy ═══
+const sections = ['hero','projetos','estudos','skills','experiencia','contato'];
+const navLinks = document.querySelectorAll('#nav a[data-section]');
+function updateSpy() {
+  let current = '';
+  sections.forEach(id => {
+    const el = document.getElementById(id);
+    if (el && el.getBoundingClientRect().top <= 80) current = id;
+  });
+  navLinks.forEach(a => {
+    a.classList.toggle('active', a.dataset.section === current);
+  });
+}
+window.addEventListener('scroll', updateSpy, { passive: true });
+updateSpy();
+
+// ═══ Carousel ═══
+const slides = document.querySelectorAll('.car-slide');
+const items = document.querySelectorAll('.car-item[data-i]');
+const total = slides.length;
+let active = 0, paused = false, autoTimer;
+const progressBar = document.getElementById('carProgress');
+const counterEl = document.getElementById('carCurrent');
+
+function goTo(i) {
+  slides.forEach(s => s.classList.remove('active'));
+  items.forEach(s => s.classList.remove('active'));
+  slides[i].classList.add('active');
+  items[i].classList.add('active');
+  counterEl.textContent = i + 1;
+  active = i;
+  resetProgress();
+}
+function next() { goTo((active + 1) % total); }
+function prev() { goTo((active - 1 + total) % total); }
+
+document.getElementById('nextBtn').onclick = () => { next(); restartAuto(); };
+document.getElementById('prevBtn').onclick = () => { prev(); restartAuto(); };
+items.forEach(item => {
+  item.onclick = () => { goTo(+item.dataset.i); restartAuto(); };
+});
+
+const carSection = document.getElementById('carouselSection');
+carSection.onmouseenter = () => { paused = true; };
+carSection.onmouseleave = () => { paused = false; restartAuto(); };
+
+function resetProgress() {
+  progressBar.style.transition = 'none';
+  progressBar.style.width = '0';
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      progressBar.style.transition = 'width 5s linear';
+      progressBar.style.width = '100%';
+    });
+  });
+}
+
+function autoPlay() {
+  autoTimer = setInterval(() => { if (!paused) next(); }, 5000);
+}
+function restartAuto() { clearInterval(autoTimer); autoPlay(); resetProgress(); }
+autoPlay();
+resetProgress();
+</script>
+
+</body>
+</html>

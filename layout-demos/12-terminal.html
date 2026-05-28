@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>12 — Terminal Light</title>
+  <link rel="stylesheet" href="shared.css">
+  <style>
+    body { font-family: 'Courier New', 'Consolas', monospace; font-size: 14px; }
+    .page { max-width: 740px; margin: 0 auto; padding: 40px 24px; }
+    .prompt { color: var(--accent); }
+    .comment { color: var(--text-muted); }
+    .output { color: var(--text-secondary); }
+    .line { margin-bottom: 6px; line-height: 1.8; }
+    .block { margin-bottom: 32px; padding: 24px; border-radius: 12px; background: var(--bg-secondary); border: 1px solid var(--border); }
+    .block-title { display: flex; align-items: center; gap: 8px; margin-bottom: 16px; }
+    .block-title .dots { display: flex; gap: 6px; }
+    .block-title .dots span { width: 10px; height: 10px; border-radius: 50%; }
+    .block-title .dots span:nth-child(1) { background: #ef4444; }
+    .block-title .dots span:nth-child(2) { background: #eab308; }
+    .block-title .dots span:nth-child(3) { background: #22c55e; }
+    .block-title .filename { font-size: 12px; color: var(--text-muted); margin-left: 8px; }
+    .nav-term { display: flex; gap: 20px; padding: 16px 0; border-bottom: 1px solid var(--border); margin-bottom: 32px; }
+    .nav-term a { color: var(--text-muted); }
+    .nav-term a:hover { color: var(--accent); }
+    .table { width: 100%; font-size: 13px; }
+    .table td { padding: 8px 12px; border-bottom: 1px solid var(--border); }
+    .table td:first-child { color: var(--text-muted); width: 120px; }
+    .project-line { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--border); }
+    .project-line:last-child { border-bottom: none; }
+    .project-line .name { color: var(--accent); font-weight: 700; }
+    .project-line .desc { color: var(--text-secondary); font-size: 13px; }
+    .project-line .year { color: var(--text-muted); font-size: 12px; }
+    .cursor { display: inline-block; width: 8px; height: 16px; background: var(--accent); animation: blink 1s step-end infinite; vertical-align: text-bottom; }
+    @keyframes blink { 50% { opacity: 0; } }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <!-- Nav -->
+    <nav class="nav-term">
+      <span style="font-weight:700;color:var(--text-primary);">~/vinicius</span>
+      <a href="#">projetos</a><a href="#">estudos</a><a href="#">sobre</a><a href="#">contato</a>
+    </nav>
+
+    <!-- Whoami -->
+    <div class="block">
+      <div class="block-title"><div class="dots"><span></span><span></span><span></span></div><span class="filename">whoami.sh</span></div>
+      <div class="line"><span class="prompt">$</span> whoami</div>
+      <div class="line" style="font-size:24px;font-weight:700;">Vinicius Andrade</div>
+      <div class="line"><span class="comment"># Analista de Dados & BI</span></div>
+      <div class="line"><span class="comment"># Timon, MA — UTC-3</span></div>
+      <br>
+      <div class="line"><span class="prompt">$</span> cat status.txt</div>
+      <div class="line"><span style="color:#22c55e;">●</span> Disponivel para projetos</div>
+      <br>
+      <div class="line"><span class="prompt">$</span> echo $BIO</div>
+      <div class="line output">Transformo dados operacionais em decisoes.</div>
+      <div class="line output">Dashboards, pipelines Python e agentes de IA.</div>
+      <br>
+      <div class="line"><span class="prompt">$</span> cat links.txt</div>
+      <div class="line output">github.com/vini-haa</div>
+      <div class="line output">linkedin.com/in/vinicius-henrique-b61541274</div>
+      <div class="line output">vhandrade.a@outlook.com</div>
+    </div>
+
+    <!-- Stats -->
+    <div class="block">
+      <div class="block-title"><div class="dots"><span></span><span></span><span></span></div><span class="filename">metrics.sh</span></div>
+      <div class="line"><span class="prompt">$</span> python metrics.py --summary</div>
+      <br>
+      <table class="table">
+        <tr><td>esforco_manual</td><td style="font-weight:700;">-73%</td></tr>
+        <tr><td>carregamento</td><td style="font-weight:700;">-40%</td></tr>
+        <tr><td>usuarios</td><td style="font-weight:700;">50+</td></tr>
+        <tr><td>stack</td><td style="color:var(--accent);font-weight:700;">Python · SQL · Power BI</td></tr>
+      </table>
+    </div>
+
+    <!-- Projects -->
+    <div class="block">
+      <div class="block-title"><div class="dots"><span></span><span></span><span></span></div><span class="filename">projects/</span></div>
+      <div class="line"><span class="prompt">$</span> ls -la projects/ --featured</div>
+      <br>
+      <div class="project-line">
+        <div><span class="name">ai-agent-gemini/</span> <span class="card-badge" style="font-family:monospace;">MAIS VISTO</span><br><span class="desc">Agente CLI autonomo com Google Gemini API</span></div>
+        <span class="year">2026</span>
+      </div>
+      <div class="project-line">
+        <div><span class="name">carbon-agro-exchange/</span><br><span class="desc">Plataforma de creditos de carbono</span></div>
+        <span class="year">2026</span>
+      </div>
+      <div class="project-line">
+        <div><span class="name">predicao-cliques-ml/</span><br><span class="desc">Pipeline ML com AUC 0.998</span></div>
+        <span class="year">2025</span>
+      </div>
+      <div class="project-line">
+        <div><span class="name">analise-roubos-piaui/</span><br><span class="desc">EDA + ETL sobre criminalidade</span></div>
+        <span class="year">2024</span>
+      </div>
+      <div class="project-line">
+        <div><span class="name">monitoramento-ia-piaui/</span><br><span class="desc">Dashboard NLP com Streamlit</span></div>
+        <span class="year">2026</span>
+      </div>
+    </div>
+
+    <!-- Skills -->
+    <div class="block">
+      <div class="block-title"><div class="dots"><span></span><span></span><span></span></div><span class="filename">skills.json</span></div>
+      <div class="line"><span class="prompt">$</span> cat skills.json | python -m json.tool</div>
+      <br>
+      <div class="line">{</div>
+      <div class="line" style="padding-left:20px;"><span class="comment">"analise"</span>: ["Python", "Pandas", "Scikit-learn", "XGBoost"],</div>
+      <div class="line" style="padding-left:20px;"><span class="comment">"bi"</span>: ["Power BI", "DAX", "KPIs"],</div>
+      <div class="line" style="padding-left:20px;"><span class="comment">"sql"</span>: ["SQL Server", "PostgreSQL", "MySQL"],</div>
+      <div class="line" style="padding-left:20px;"><span class="comment">"infra"</span>: ["AWS", "Docker", "Git"],</div>
+      <div class="line" style="padding-left:20px;"><span class="comment">"ia"</span>: ["Agentes IA", "LLMs", "Gemini API"]</div>
+      <div class="line">}</div>
+    </div>
+
+    <!-- CTA -->
+    <div class="block" style="text-align:center;">
+      <div class="line"><span class="prompt">$</span> echo "Vamos trabalhar juntos?"</div>
+      <div class="line" style="font-size:18px;font-weight:700;margin:12px 0;">Vamos trabalhar juntos?</div>
+      <div class="line output" style="margin-bottom:16px;">Freelance de dados, dashboards e IA.</div>
+      <a href="#" class="btn-primary" style="font-family:'Courier New',monospace;">$ contact --send</a>
+    </div>
+
+    <div style="margin-top:24px;">
+      <div class="line"><span class="prompt">$</span> <span class="cursor"></span></div>
+    </div>
+  </div>
+  <footer class="footer" style="font-family:'Inter',sans-serif;"><div class="container">&copy; 2026 Vinicius Andrade &nbsp;·&nbsp; <a href="index.html">&larr; Demos</a></div></footer>
+</body>
+</html>

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>16 — Longform</title>
+  <link rel="stylesheet" href="shared.css">
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    .nav-minimal { display: flex; justify-content: space-between; align-items: center; padding: 20px 0; font-size: 13px; color: var(--text-muted); }
+    .nav-minimal a:hover { color: var(--accent); }
+    .hero-long { max-width: 680px; margin: 0 auto; padding: 80px 0 64px; text-align: center; }
+    .hero-long .eyebrow { font-size: 13px; color: var(--accent); text-transform: uppercase; letter-spacing: 2px; margin-bottom: 16px; }
+    .hero-long h1 { font-family: 'Georgia', serif; font-size: 56px; font-weight: 700; line-height: 1.08; letter-spacing: -1.5px; margin-bottom: 20px; }
+    .hero-long p { font-size: 18px; color: var(--text-secondary); line-height: 1.7; margin-bottom: 28px; }
+    .hero-long .ctas { display: flex; gap: 12px; justify-content: center; }
+    .full-divider { border: none; border-top: 1px solid var(--border); margin: 0; }
+    .narrative { max-width: 680px; margin: 0 auto; padding: 56px 0; }
+    .narrative h2 { font-family: 'Georgia', serif; font-size: 28px; font-weight: 700; margin-bottom: 16px; }
+    .narrative p { font-size: 16px; color: var(--text-secondary); line-height: 1.8; margin-bottom: 20px; }
+    .narrative .highlight { font-size: 24px; font-family: 'Georgia', serif; color: var(--text-primary); border-left: 4px solid var(--accent); padding-left: 20px; margin: 32px 0; line-height: 1.4; }
+    .project-feature { max-width: 680px; margin: 0 auto; padding: 40px 0; border-bottom: 1px solid var(--border); }
+    .project-feature h3 { font-family: 'Georgia', serif; font-size: 22px; font-weight: 700; margin-bottom: 4px; }
+    .project-feature .meta { font-size: 13px; color: var(--text-muted); margin-bottom: 10px; }
+    .project-feature p { font-size: 15px; color: var(--text-secondary); line-height: 1.7; margin-bottom: 12px; }
+    .project-feature .result { color: var(--accent); font-size: 14px; font-weight: 500; }
+    .skills-strip { max-width: 680px; margin: 0 auto; padding: 48px 0; display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+    .cta-long { max-width: 680px; margin: 0 auto; text-align: center; padding: 56px 0; }
+    .cta-long h2 { font-family: 'Georgia', serif; font-size: 36px; margin-bottom: 12px; }
+    .cta-long p { color: var(--text-secondary); margin-bottom: 24px; font-size: 16px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav class="nav-minimal">
+      <span style="font-weight:700;color:var(--text-primary);">VA</span>
+      <div style="display:flex;gap:20px;"><a href="#">Projetos</a><a href="#">Estudos</a><a href="#">Sobre</a><a href="#">Contato</a></div>
+    </nav>
+  </div>
+
+  <div class="container">
+    <div class="hero-long">
+      <div class="badge" style="margin-bottom:20px;"><span class="dot"></span> Disponivel para projetos</div>
+      <div class="eyebrow">Analista de Dados & BI</div>
+      <h1>Vinicius Andrade</h1>
+      <p>Transformo dados operacionais em decisoes. Dashboards, pipelines Python e agentes de IA aplicados a negocios reais.</p>
+      <div class="ctas">
+        <a href="#" class="btn-primary">Ver projetos</a>
+        <a href="#" class="btn-outline">Contato</a>
+      </div>
+    </div>
+  </div>
+
+  <hr class="full-divider">
+
+  <div class="container">
+    <div class="narrative">
+      <div class="highlight">73% de reducao no esforco manual de ingestao de dados. 40% mais rapido no carregamento de relatorios Power BI. +50 usuarios atendidos.</div>
+      <p>Na FADEX, construo dashboards em TypeScript integrados ao SQL Server, otimizo queries que alimentam relatorios Power BI, e traduzo requisitos de negocio em KPIs para relatorios financeiros.</p>
+      <p>Antes, como estagiario de BI, criei pipelines com Python e Selenium que eliminaram trabalho manual repetitivo, implementei metricas avancadas em DAX, e construi monitores que detectam anomalias 50% mais rapido.</p>
+    </div>
+  </div>
+
+  <hr class="full-divider">
+
+  <div class="container">
+    <div class="narrative" style="padding-bottom:0;"><h2>Projetos</h2></div>
+
+    <div class="project-feature">
+      <span class="card-badge">Mais visto</span>
+      <h3 style="margin-top:8px;">Agente de IA Autonomo com Gemini</h3>
+      <div class="meta">2026 — Python, Gemini API, Function Calling</div>
+      <p>Agente CLI em Python que recebe prompts em linguagem natural e executa tarefas sobre uma base de codigo local. Opera em ciclo continuo com sandbox de seguranca e 4 ferramentas integradas.</p>
+      <div class="result">&#10132; Agente funcional que corrige bugs e escreve codigo via linguagem natural</div>
+    </div>
+
+    <div class="project-feature">
+      <h3>Carbon.Agro Exchange Platform</h3>
+      <div class="meta">2026 — FastAPI, PostGIS, Streamlit, Docker, SQLAlchemy</div>
+      <p>Plataforma end-to-end para tokenizacao e negociacao de creditos de carbono. Validacao geoespacial automatizada contra Terras Indigenas e Unidades de Conservacao com matching engine FIFO.</p>
+      <div class="result">&#10132; Plataforma completa com validacao geoespacial e dashboard RBAC</div>
+    </div>
+
+    <div class="project-feature">
+      <h3>Predicao de Cliques em Anuncios</h3>
+      <div class="meta">2025 — Scikit-learn, Pandas, NumPy, XGBoost</div>
+      <p>Pipeline completo de Machine Learning para prever se um usuario clicara em um anuncio. Engenharia de features temporais, benchmarking de modelos.</p>
+      <div class="result">&#10132; AUC de 0.998 com Regressao Logistica otimizada</div>
+    </div>
+  </div>
+
+  <hr class="full-divider">
+
+  <div class="container">
+    <div class="narrative" style="padding-bottom:0;"><h2>Habilidades</h2></div>
+    <div class="skills-strip">
+      <span class="skill">Python</span><span class="skill">Pandas</span><span class="skill">NumPy</span><span class="skill">Scikit-learn</span><span class="skill">XGBoost</span>
+      <span class="skill">Power BI</span><span class="skill">DAX</span><span class="skill">KPIs</span>
+      <span class="skill">SQL Server</span><span class="skill">PostgreSQL</span><span class="skill">MySQL</span>
+      <span class="skill">AWS</span><span class="skill">Docker</span><span class="skill">Git</span>
+      <span class="skill">Agentes de IA</span><span class="skill">LLMs</span><span class="skill">Gemini API</span>
+    </div>
+  </div>
+
+  <hr class="full-divider">
+
+  <div class="container">
+    <div class="cta-long">
+      <h2>Vamos trabalhar juntos?</h2>
+      <p>Disponivel para freelance de analise de dados, dashboards, pipelines e agentes de IA.</p>
+      <a href="#" class="btn-primary">Entrar em contato</a>
+    </div>
+  </div>
+
+  <footer class="footer"><div class="container">&copy; 2026 Vinicius Andrade &nbsp;·&nbsp; <a href="index.html">&larr; Demos</a></div></footer>
+</body>
+</html>

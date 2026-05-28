@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>15 — Editorial + Sidebar</title>
+  <link rel="stylesheet" href="shared.css">
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    .topbar { display: flex; align-items: baseline; justify-content: space-between; padding: 20px 0; border-bottom: 3px solid var(--text-primary); }
+    .topbar-name { font-family: 'Georgia', serif; font-size: 28px; font-weight: 700; }
+    .topbar-nav { display: flex; gap: 20px; font-size: 13px; color: var(--text-secondary); }
+    .topbar-nav a:hover { color: var(--accent); }
+    .layout { display: grid; grid-template-columns: 1fr 300px; gap: 48px; padding: 40px 0; }
+    .main h1 { font-family: 'Georgia', serif; font-size: 38px; font-weight: 700; line-height: 1.15; margin-bottom: 16px; }
+    .main .lead { font-size: 16px; color: var(--text-secondary); line-height: 1.7; margin-bottom: 32px; border-left: 3px solid var(--accent); padding-left: 16px; }
+    .article { padding: 28px 0; border-bottom: 1px solid var(--border); }
+    .article:first-of-type { padding-top: 0; }
+    .article h3 { font-family: 'Georgia', serif; font-size: 20px; font-weight: 700; margin-bottom: 4px; line-height: 1.25; }
+    .article h3 a:hover { color: var(--accent); }
+    .article .byline { font-size: 12px; color: var(--text-muted); margin-bottom: 8px; }
+    .article p { font-size: 14px; color: var(--text-secondary); line-height: 1.6; margin-bottom: 10px; }
+    .article .result { font-size: 13px; color: var(--accent); }
+    .sidebar { border-left: 1px solid var(--border); padding-left: 32px; }
+    .sidebar-block { margin-bottom: 32px; }
+    .sidebar-block h4 { font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--text-muted); margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+    .sidebar-stat { margin-bottom: 16px; }
+    .sidebar-stat .val { font-family: 'Georgia', serif; font-size: 28px; font-weight: 700; line-height: 1; }
+    .sidebar-stat .lbl { font-size: 12px; color: var(--text-muted); }
+    .sidebar-skills { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--text-secondary); }
+    .sidebar-skills span:hover { color: var(--accent); cursor: default; }
+    .sidebar-links a { display: block; font-size: 13px; color: var(--text-secondary); padding: 4px 0; }
+    .sidebar-links a:hover { color: var(--accent); }
+    .cta-banner { text-align: center; padding: 48px; border: 2px solid var(--accent); border-radius: 12px; margin: 40px 0; }
+    .cta-banner h2 { font-family: 'Georgia', serif; font-size: 26px; margin-bottom: 8px; }
+    .cta-banner p { color: var(--text-secondary); margin-bottom: 16px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="topbar">
+      <span class="topbar-name">Vinicius Andrade</span>
+      <nav class="topbar-nav"><a href="#">Projetos</a><a href="#">Estudos</a><a href="#">Sobre</a><a href="#">Contato</a></nav>
+    </div>
+
+    <div class="layout">
+      <!-- Main column -->
+      <div class="main">
+        <h1>Transformo dados operacionais em decisoes.</h1>
+        <p class="lead">Especialista em dashboards, pipelines Python e agentes de IA aplicados a negocios reais. Atualmente na FADEX, apoiando UFPI e IFPI.</p>
+
+        <div class="article">
+          <span class="card-badge">Mais visto</span>
+          <h3 style="margin-top:8px;"><a href="#">Agente de IA Autonomo com Gemini</a></h3>
+          <div class="byline">2026 — Python, Gemini API, Function Calling</div>
+          <p>Agente CLI em Python com Google Gemini API e function calling. Analisa, modifica e executa codigo de forma autonoma com sandbox de seguranca.</p>
+          <div class="result">&#10132; Agente funcional que corrige bugs via linguagem natural</div>
+        </div>
+
+        <div class="article">
+          <h3><a href="#">Carbon.Agro Exchange Platform</a></h3>
+          <div class="byline">2026 — FastAPI, PostGIS, Streamlit, Docker</div>
+          <p>Plataforma B2B para tokenizacao e negociacao de creditos de carbono com validacao geoespacial e matching engine FIFO.</p>
+          <div class="result">&#10132; Validacao geoespacial + dashboard RBAC</div>
+        </div>
+
+        <div class="article">
+          <h3><a href="#">Predicao de Cliques em Anuncios</a></h3>
+          <div class="byline">2025 — Scikit-learn, Pandas, XGBoost</div>
+          <p>Pipeline completo de ML para prever cliques. Modelo campeao com Regressao Logistica otimizada.</p>
+          <div class="result">&#10132; AUC de 0.998</div>
+        </div>
+
+        <div class="article">
+          <h3><a href="#">Analise Criminal no Piaui</a></h3>
+          <div class="byline">2024 — Pandas, Jupyter, Matplotlib</div>
+          <p>EDA sobre ocorrencias criminais com pipeline ETL. 83% das ocorrencias em Teresina, pico 19h-21h.</p>
+        </div>
+
+        <div class="article">
+          <h3><a href="#">Monitoramento de IA no Piaui</a></h3>
+          <div class="byline">2026 — Streamlit, Plotly, NLP</div>
+          <p>Dashboard com coleta RSS em tempo real e analise de sentimento de noticias sobre IA.</p>
+        </div>
+      </div>
+
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <div class="sidebar-block">
+          <h4>Status</h4>
+          <div class="badge"><span class="dot"></span> Disponivel</div>
+          <p style="font-size:12px;color:var(--text-muted);margin-top:8px;">Timon, MA — UTC-3</p>
+        </div>
+
+        <div class="sidebar-block">
+          <h4>Numeros</h4>
+          <div class="sidebar-stat"><div class="val">73%</div><div class="lbl">reducao esforco manual</div></div>
+          <div class="sidebar-stat"><div class="val">40%</div><div class="lbl">carregamento mais rapido</div></div>
+          <div class="sidebar-stat"><div class="val">50+</div><div class="lbl">usuarios atendidos</div></div>
+        </div>
+
+        <div class="sidebar-block">
+          <h4>Skills</h4>
+          <div class="sidebar-skills">
+            <span>Python · Pandas · NumPy</span>
+            <span>Scikit-learn · XGBoost</span>
+            <span>Power BI · DAX</span>
+            <span>SQL Server · PostgreSQL</span>
+            <span>Docker · AWS · Git</span>
+            <span>Agentes IA · LLMs</span>
+          </div>
+        </div>
+
+        <div class="sidebar-block">
+          <h4>Links</h4>
+          <div class="sidebar-links">
+            <a href="#">GitHub &#8599;</a>
+            <a href="#">LinkedIn &#8599;</a>
+            <a href="#">Upwork &#8599;</a>
+            <a href="#">vhandrade.a@outlook.com</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <div class="cta-banner">
+      <h2>Vamos trabalhar juntos?</h2>
+      <p>Disponivel para freelance de analise de dados, dashboards e agentes de IA.</p>
+      <a href="#" class="btn-primary">Entrar em contato</a>
+    </div>
+  </div>
+  <footer class="footer"><div class="container">&copy; 2026 Vinicius Andrade &nbsp;·&nbsp; <a href="index.html">&larr; Demos</a></div></footer>
+</body>
+</html>

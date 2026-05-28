@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>14 — Broadsheet</title>
+  <link rel="stylesheet" href="shared.css">
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    .masthead { text-align: center; padding: 24px 0 20px; border-bottom: 4px solid var(--text-primary); }
+    .masthead-name { font-family: 'Georgia', serif; font-size: 44px; font-weight: 700; letter-spacing: 1px; }
+    .masthead-sub { font-size: 13px; color: var(--text-muted); margin-top: 4px; letter-spacing: 3px; text-transform: uppercase; }
+    .nav-strip { display: flex; justify-content: center; gap: 28px; padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 13px; color: var(--text-secondary); }
+    .nav-strip a:hover { color: var(--accent); }
+    .hero-2col { display: grid; grid-template-columns: 1.5fr 1fr; gap: 40px; padding: 40px 0; border-bottom: 2px solid var(--text-primary); align-items: start; }
+    .hero-main h1 { font-family: 'Georgia', serif; font-size: 44px; font-weight: 700; line-height: 1.1; margin-bottom: 16px; }
+    .hero-main .lead { font-size: 17px; color: var(--text-secondary); line-height: 1.6; margin-bottom: 20px; }
+    .hero-main .ctas { display: flex; gap: 10px; }
+    .hero-side { padding-left: 32px; border-left: 1px solid var(--border); }
+    .hero-side .stat-block { margin-bottom: 24px; }
+    .hero-side .stat-val { font-family: 'Georgia', serif; font-size: 40px; font-weight: 700; }
+    .hero-side .stat-lbl { font-size: 13px; color: var(--text-muted); }
+    .hero-side .meta-links { font-size: 13px; color: var(--text-muted); line-height: 2; }
+    .hero-side .meta-links a:hover { color: var(--accent); }
+    .cols-section { display: grid; grid-template-columns: 1fr 1px 1fr 1px 1fr; gap: 0; padding: 40px 0; border-bottom: 1px solid var(--border); }
+    .col-divider { background: var(--border); }
+    .col-article { padding: 0 24px; }
+    .col-article:first-child { padding-left: 0; }
+    .col-article:last-child { padding-right: 0; }
+    .col-article h3 { font-family: 'Georgia', serif; font-size: 19px; font-weight: 700; margin-bottom: 6px; line-height: 1.25; }
+    .col-article .byline { font-size: 12px; color: var(--text-muted); margin-bottom: 8px; }
+    .col-article p { font-size: 14px; color: var(--text-secondary); line-height: 1.6; }
+    .col-article .more { display: inline-block; margin-top: 10px; font-size: 13px; color: var(--accent); }
+    .bottom-strip { display: grid; grid-template-columns: 2fr 1fr; gap: 40px; padding: 40px 0; }
+    .skills-editorial h2 { font-family: 'Georgia', serif; font-size: 22px; margin-bottom: 16px; }
+    .skills-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .skill-group h4 { font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--text-muted); margin-bottom: 8px; }
+    .skill-group ul { list-style: none; font-size: 14px; color: var(--text-secondary); line-height: 2; }
+    .cta-editorial { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 32px; border: 2px solid var(--accent); border-radius: 12px; }
+    .cta-editorial h3 { font-family: 'Georgia', serif; font-size: 22px; margin-bottom: 8px; }
+    .cta-editorial p { font-size: 14px; color: var(--text-secondary); margin-bottom: 16px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="masthead">
+      <div class="masthead-name">Vinicius Andrade</div>
+      <div class="masthead-sub">Analista de Dados & Business Intelligence</div>
+    </div>
+    <nav class="nav-strip">
+      <a href="#">Inicio</a><a href="#">Projetos</a><a href="#">Estudos</a><a href="#">Sobre</a><a href="#">Contato</a>
+      <span style="margin-left:auto;color:var(--text-muted);">PT / EN</span>
+    </nav>
+
+    <!-- Hero 2col -->
+    <div class="hero-2col">
+      <div class="hero-main">
+        <div class="badge" style="margin-bottom:16px;"><span class="dot"></span> Disponivel para projetos</div>
+        <h1>Transformo dados operacionais em decisoes.</h1>
+        <p class="lead">Especialista em dashboards, pipelines Python e agentes de IA aplicados a negocios reais. Atualmente na FADEX.</p>
+        <div class="ctas">
+          <a href="#" class="btn-primary">Ver projetos</a>
+          <a href="#" class="btn-outline">Contato</a>
+        </div>
+      </div>
+      <div class="hero-side">
+        <div class="stat-block"><div class="stat-val">73%</div><div class="stat-lbl">reducao esforco manual</div></div>
+        <div class="stat-block"><div class="stat-val">40%</div><div class="stat-lbl">carregamento mais rapido</div></div>
+        <div class="stat-block"><div class="stat-val">50+</div><div class="stat-lbl">usuarios atendidos</div></div>
+        <div class="meta-links" style="margin-top:16px;border-top:1px solid var(--border);padding-top:12px;">
+          <a href="#">GitHub</a> · <a href="#">LinkedIn</a> · <a href="#">Email</a><br>
+          Timon, MA — UTC-3
+        </div>
+      </div>
+    </div>
+
+    <!-- 3 columns with dividers -->
+    <div class="cols-section">
+      <div class="col-article">
+        <span class="card-badge">Mais visto</span>
+        <h3 style="margin-top:8px;">Agente de IA Autonomo com Gemini</h3>
+        <div class="byline">2026 — Python, Gemini API, Function Calling</div>
+        <p>Agente CLI que recebe prompts em linguagem natural e executa tarefas sobre uma base de codigo local. Loop continuo com sandbox de seguranca.</p>
+        <a href="#" class="more">Ler case completo &#8599;</a>
+      </div>
+      <div class="col-divider"></div>
+      <div class="col-article">
+        <h3>Carbon.Agro Exchange Platform</h3>
+        <div class="byline">2026 — FastAPI, PostGIS, Streamlit, Docker</div>
+        <p>Plataforma B2B para tokenizacao e negociacao de creditos de carbono com validacao geoespacial automatizada e matching engine FIFO.</p>
+        <a href="#" class="more">Ler case completo &#8599;</a>
+      </div>
+      <div class="col-divider"></div>
+      <div class="col-article">
+        <h3>Predicao de Cliques em Anuncios</h3>
+        <div class="byline">2025 — Scikit-learn, Pandas, XGBoost</div>
+        <p>Pipeline completo de Machine Learning. Modelo campeao com AUC de 0.998. Benchmarking com Random Forest, XGBoost e SVM.</p>
+        <a href="#" class="more">Ler case completo &#8599;</a>
+      </div>
+    </div>
+
+    <!-- Bottom: Skills + CTA -->
+    <div class="bottom-strip">
+      <div class="skills-editorial">
+        <h2>Habilidades</h2>
+        <div class="skills-cols">
+          <div class="skill-group">
+            <h4>Analise & BI</h4>
+            <ul><li>Python, Pandas, NumPy</li><li>Scikit-learn, XGBoost, SHAP</li><li>Power BI, DAX, KPIs</li></ul>
+          </div>
+          <div class="skill-group">
+            <h4>SQL, IA & Infra</h4>
+            <ul><li>SQL Server (T-SQL), PostgreSQL</li><li>Agentes de IA, LLMs, Gemini API</li><li>AWS, Docker, Git, ETL</li></ul>
+          </div>
+        </div>
+      </div>
+      <div class="cta-editorial">
+        <h3>Vamos trabalhar juntos?</h3>
+        <p>Freelance de dados, dashboards e IA.</p>
+        <a href="#" class="btn-primary">Entrar em contato</a>
+      </div>
+    </div>
+  </div>
+  <footer class="footer"><div class="container">&copy; 2026 Vinicius Andrade &nbsp;·&nbsp; <a href="index.html">&larr; Demos</a></div></footer>
+</body>
+</html>

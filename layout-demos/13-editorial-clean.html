@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>13 — Editorial Clean</title>
+  <link rel="stylesheet" href="shared.css">
+  <style>
+    body { font-family: 'Inter', -apple-system, sans-serif; }
+    .header { border-bottom: 1px solid var(--border); position: sticky; top: 0; background: rgba(249,250,251,.9); backdrop-filter: blur(12px); z-index: 50; }
+    .header-inner { display: flex; align-items: center; justify-content: space-between; height: 60px; }
+    .logo { font-family: 'Georgia', serif; font-size: 20px; font-weight: 700; }
+    .nav { display: flex; gap: 24px; font-size: 13px; color: var(--text-secondary); }
+    .nav a:hover { color: var(--text-primary); }
+    .hero { padding: 72px 0 56px; max-width: 680px; }
+    .hero .eyebrow { font-size: 12px; text-transform: uppercase; letter-spacing: 2px; color: var(--accent); margin-bottom: 16px; font-weight: 600; }
+    .hero h1 { font-family: 'Georgia', serif; font-size: 52px; font-weight: 700; line-height: 1.1; letter-spacing: -1px; margin-bottom: 20px; }
+    .hero p { font-size: 18px; color: var(--text-secondary); line-height: 1.6; margin-bottom: 28px; }
+    .hero-meta { display: flex; align-items: center; gap: 16px; font-size: 13px; color: var(--text-muted); }
+    .hero-meta a { color: var(--text-secondary); }
+    .hero-meta a:hover { color: var(--accent); }
+    .divider { border: none; border-top: 1px solid var(--border); margin: 0; }
+    .numbers { display: flex; gap: 48px; padding: 32px 0; }
+    .num { }
+    .num .val { font-family: 'Georgia', serif; font-size: 36px; font-weight: 700; line-height: 1; }
+    .num .lbl { font-size: 13px; color: var(--text-muted); margin-top: 6px; }
+    .section { padding: 48px 0; }
+    .section-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 24px; }
+    .section-head h2 { font-family: 'Georgia', serif; font-size: 24px; font-weight: 700; }
+    .section-head a { font-size: 13px; color: var(--accent); }
+    .projects { display: flex; flex-direction: column; }
+    .project { display: grid; grid-template-columns: 80px 1fr auto; gap: 20px; align-items: start; padding: 24px 0; border-bottom: 1px solid var(--border); }
+    .project:last-child { border-bottom: none; }
+    .project .year { font-family: 'Georgia', serif; font-size: 14px; color: var(--text-muted); padding-top: 2px; }
+    .project h3 { font-size: 17px; font-weight: 600; margin-bottom: 4px; }
+    .project h3 a:hover { color: var(--accent); }
+    .project p { font-size: 14px; color: var(--text-secondary); line-height: 1.5; margin-bottom: 8px; }
+    .project .result { font-size: 13px; color: var(--accent); margin-bottom: 8px; }
+    .project .arrow { color: var(--text-muted); font-size: 18px; padding-top: 2px; transition: color .2s; }
+    .project:hover .arrow { color: var(--accent); }
+    .skills-section { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+    .skill-cat h4 { font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--text-muted); margin-bottom: 12px; }
+    .skill-list { display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: var(--text-secondary); }
+    .skill-list span:hover { color: var(--accent); cursor: default; }
+    .cta { text-align: center; padding: 64px 0; }
+    .cta h2 { font-family: 'Georgia', serif; font-size: 32px; margin-bottom: 12px; }
+    .cta p { color: var(--text-secondary); margin-bottom: 24px; }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <span class="logo">Vinicius Andrade</span>
+      <nav class="nav"><a href="#">Projetos</a><a href="#">Estudos</a><a href="#">Sobre</a><a href="#">Contato</a><span style="color:var(--text-muted);">PT/EN</span></nav>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="hero">
+      <div class="eyebrow">Analista de Dados & BI</div>
+      <h1>Transformo dados operacionais em decisoes.</h1>
+      <p>Especialista em dashboards, pipelines Python e agentes de IA aplicados a negocios reais.</p>
+      <div class="hero-meta">
+        <span class="badge"><span class="dot"></span> Disponivel</span>
+        <span>·</span>
+        <span>Timon, MA</span>
+        <span>·</span>
+        <a href="#">GitHub</a>
+        <a href="#">LinkedIn</a>
+        <a href="#">Email</a>
+      </div>
+    </div>
+
+    <hr class="divider">
+    <div class="numbers">
+      <div class="num"><div class="val">73%</div><div class="lbl">reducao esforco manual</div></div>
+      <div class="num"><div class="val">40%</div><div class="lbl">carregamento mais rapido</div></div>
+      <div class="num"><div class="val">50+</div><div class="lbl">usuarios atendidos</div></div>
+      <div class="num"><div class="val" style="color:var(--accent);">PY · SQL · PBI</div><div class="lbl">em producao</div></div>
+    </div>
+    <hr class="divider">
+
+    <div class="section">
+      <div class="section-head"><h2>Projetos</h2><a href="#">Ver todos &#8599;</a></div>
+      <div class="projects">
+        <div class="project">
+          <span class="year">2026</span>
+          <div>
+            <h3><a href="#">Agente de IA Autonomo com Gemini</a> <span class="card-badge">Mais visto</span></h3>
+            <p>Agente CLI em Python com Google Gemini API e function calling — analisa, modifica e executa codigo de forma autonoma.</p>
+            <div class="result">Agente funcional que corrige bugs via linguagem natural</div>
+            <div class="card-chips"><span class="chip">Python</span><span class="chip">Gemini API</span><span class="chip">Function Calling</span></div>
+          </div>
+          <span class="arrow">&#8599;</span>
+        </div>
+        <div class="project">
+          <span class="year">2026</span>
+          <div>
+            <h3><a href="#">Carbon.Agro Exchange Platform</a></h3>
+            <p>Plataforma end-to-end para tokenizacao e negociacao de creditos de carbono com matching engine FIFO.</p>
+            <div class="result">Validacao geoespacial + dashboard RBAC</div>
+            <div class="card-chips"><span class="chip">FastAPI</span><span class="chip">PostGIS</span><span class="chip">Docker</span></div>
+          </div>
+          <span class="arrow">&#8599;</span>
+        </div>
+        <div class="project">
+          <span class="year">2025</span>
+          <div>
+            <h3><a href="#">Predicao de Cliques em Anuncios</a></h3>
+            <p>Pipeline completo de Machine Learning para prever cliques em anuncios online.</p>
+            <div class="result">AUC de 0.998 com Regressao Logistica</div>
+            <div class="card-chips"><span class="chip">Scikit-learn</span><span class="chip">Pandas</span><span class="chip">XGBoost</span></div>
+          </div>
+          <span class="arrow">&#8599;</span>
+        </div>
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <div class="section">
+      <div class="section-head"><h2>Habilidades</h2></div>
+      <div class="skills-section">
+        <div class="skill-cat">
+          <h4>Analise</h4>
+          <div class="skill-list"><span>Python</span><span>Pandas</span><span>NumPy</span><span>Scikit-learn</span><span>XGBoost</span><span>SHAP</span></div>
+        </div>
+        <div class="skill-cat">
+          <h4>BI & SQL</h4>
+          <div class="skill-list"><span>Power BI</span><span>DAX</span><span>SQL Server (T-SQL)</span><span>PostgreSQL</span><span>MySQL</span></div>
+        </div>
+        <div class="skill-cat">
+          <h4>IA & Infra</h4>
+          <div class="skill-list"><span>Agentes de IA</span><span>LLMs</span><span>Gemini API</span><span>AWS (S3, Redshift)</span><span>Docker</span><span>Git</span></div>
+        </div>
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <div class="cta">
+      <h2>Vamos trabalhar juntos?</h2>
+      <p>Disponivel para freelance de analise de dados, dashboards e agentes de IA.</p>
+      <a href="#" class="btn-primary">Entrar em contato</a>
+    </div>
+  </div>
+  <footer class="footer"><div class="container">&copy; 2026 Vinicius Andrade &nbsp;·&nbsp; <a href="index.html">&larr; Demos</a></div></footer>
+</body>
+</html>
